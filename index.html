@@ -26,9 +26,9 @@ button:active{transform:translateY(3px)}
 button:focus-visible,canvas:focus-visible{outline:4px solid #fff;outline-offset:4px}
 button:disabled{cursor:not-allowed;color:#6d6676;background:#d8d2c8}
 .go{background:var(--gold);font-size:15px;min-height:56px;padding-inline:20px}
-#stage{position:relative;flex:1;min-height:clamp(230px,40vh,520px);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;flex:1;min-height:clamp(230px,40vh,520px);contain:size;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #cube{width:100%;aspect-ratio:1;touch-action:none;display:block;margin:auto}
-#tip{position:absolute;left:0;bottom:0;margin:0;font-size:20px;width:190px;max-width:calc(50% - var(--side,240px)*.56)}
+#tip{position:absolute;left:0;right:0;bottom:0;margin:0;font-size:20px;line-height:1;pointer-events:none}
 #ring{position:absolute;inset:-7%;width:114%;height:114%;pointer-events:none;opacity:0;transition:opacity .25s steps(3)}#ring.on{opacity:1}
 #bits{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .won #bits{z-index:5}.won #hero{z-index:6}.won main{padding-bottom:232px!important}.won #stage{min-height:200px}.won .top,.won #rstars+br,.won #play>p,.won #chips,.won #lpad,.won #lchips,.won #gsay{display:none}
@@ -64,7 +64,7 @@ h2{margin:0 0 6px;font-size:15px;line-height:1.4}
 [data-mode=title] header{display:none}
 [data-mode=title] main{flex:none;margin-block:auto;max-width:1160px;align-items:center;gap:14px;padding-top:clamp(20px,5vh,56px);padding-bottom:20px}
 [data-mode=title] #logo{display:block;font-size:clamp(30px,7.4vw,76px);text-align:center;text-shadow:.07em .07em 0 #e0203c,.14em .14em 0 var(--ink)}
-[data-mode=title] #stage{flex:none;min-height:0}[data-mode=title] #wrap{width:clamp(200px,38vh,380px)}[data-mode=title] #tip{display:none}
+[data-mode=title] #stage{flex:none;min-height:0;contain:none}[data-mode=title] #wrap{width:clamp(200px,38vh,380px)}[data-mode=title] #tip{display:none}
 [data-mode=title] #menu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(560px,100%)}
 #menu button{min-height:64px;font-size:16px;padding:10px}
 #menu small{display:block;font:20px/1.1 VT323,"Courier New",monospace;margin-top:6px}
@@ -73,7 +73,7 @@ h2{margin:0 0 6px;font-size:15px;line-height:1.4}
 body{display:flex;flex-direction:column}main{width:100%}
 footer{margin-top:auto;padding:8px 16px 18px;text-align:center;font:11px/1.6 "Press Start 2P","Courier New",monospace;color:#fff;text-shadow:2px 2px 0 var(--ink),-2px 0 var(--ink),2px 0 var(--ink),0 -2px var(--ink),0 2px var(--ink);position:relative}
 [data-mode=title] footer{font-size:clamp(11px,1.6vw,15px)}
-#wrap{position:relative;width:var(--side,240px);transition:width .3s steps(6)}
+#wrap{position:relative;width:var(--side,240px);max-width:100%;transition:width .3s steps(6)}
 #dir{position:absolute;z-index:3;background:none;box-shadow:none;margin:0;padding:0;width:84px;min-height:74px;animation:nudge .7s steps(3) infinite alternate}
 #dir i{display:block;width:63px;height:49px;margin:auto}#dir svg,.stars svg,#levels svg,#lessonlist svg{display:block;width:100%;height:auto}
 #dir span{display:inline-block;margin-top:4px;padding:2px 6px;background:var(--ink);color:#fff;font:19px/1.1 VT323,"Courier New",monospace;white-space:nowrap}
@@ -96,7 +96,7 @@ footer{margin-top:auto;padding:8px 16px 18px;text-align:center;font:11px/1.6 "Pr
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}.hud{display:flex;gap:26px;margin:0 0 8px;font:14px/1.5 "Press Start 2P","Courier New",monospace}.hud small{display:block;font:19px/1 VT323,"Courier New",monospace}
 .pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;margin-bottom:16px}.pad button{margin:0 3px;padding:4px 0;min-height:48px;font-size:15px}.pad .want{background:var(--gold)}
 #gsay{min-height:2.5em}#lhow{min-height:2.5em}
-@media(min-width:760px){#pal button{font-size:8px}.pad{grid-template-columns:repeat(12,minmax(0,1fr))}#gsay,#lhow{min-height:1.3em}#levels{grid-template-columns:repeat(10,minmax(0,1fr))}#lessonlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:760px) and (orientation:portrait){#pal button{font-size:8px}.pad{grid-template-columns:repeat(12,minmax(0,1fr))}#gsay,#lhow{min-height:1.3em}#levels{grid-template-columns:repeat(10,minmax(0,1fr))}#lessonlist{grid-template-columns:repeat(3,minmax(0,1fr))}
 #edit:not([hidden]){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:22px;align-items:center}#edit>*{grid-column:2}#edit #net{grid-column:1;grid-row:1/7;width:100%;margin:0}}
 #lchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}#lchips span{font:11px/1 "Press Start 2P","Courier New",monospace;padding:7px 6px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}#lchips .past{background:#bfe8cf}#lchips .now{background:var(--gold)}
 #lstep{font-size:19px;margin:0 0 8px}
@@ -109,6 +109,31 @@ body:is([data-mode=solver],[data-mode=lesson]) #stage{flex:0 0 clamp(170px,27vh,
 #lesson .buddy{width:56px;height:auto}#lesson .talk p{padding:6px 8px;min-height:0;font-size:19px;line-height:1.1}#lesson .talk{margin-bottom:8px}}
 @media(max-width:679px) and (max-height:790px){body[data-mode=game]:not(.won){height:100dvh}body[data-mode=game]:not(.won) main{min-height:0;padding-bottom:6px}body[data-mode=game] #stage{flex:0 0 clamp(170px,30vh,240px);min-height:0}body[data-mode=game]:not(.won) .panel{min-height:0;overflow-y:auto}body[data-mode=game] footer{padding:6px 16px 10px}#game .top{align-items:baseline}#gsay{font-size:19px;line-height:1.1;margin-bottom:6px;min-height:2.2em}#game .pad button{min-height:44px}#game .pad{margin-bottom:8px}}
 body.won.won{height:auto}body.won.won #stage{min-height:150px}body.won.won .panel{overflow:visible}
+/* Landscape: cube on the left, panel on the right, and --zone kept free above the road for Shivam */
+body{--zone:200px}@media(max-height:639px){body{--zone:150px}}@media(max-height:479px){body{--zone:104px}}@media(min-height:900px){body{--zone:290px}}
+@media(orientation:landscape) and (min-width:560px){
+html body[data-mode][data-mode][data-mode]{height:100dvh}
+html body[data-mode][data-mode][data-mode] main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr);gap:0 20px;align-items:stretch;max-width:1300px;margin:0 auto;padding:4px 20px var(--zone)!important}
+html body[data-mode][data-mode][data-mode] #stage{min-height:0;min-width:0;height:auto}
+html body[data-mode][data-mode][data-mode] .panel{align-self:safe center;box-sizing:border-box;min-height:0;max-height:calc(100% + var(--zone) - 8px);overflow-y:auto}
+html body[data-mode][data-mode][data-mode] footer{padding:6px 16px 12px}
+html body[data-mode][data-mode][data-mode] #net{max-width:clamp(280px,40vh,440px)}
+html body[data-mode][data-mode][data-mode] #tip{bottom:auto;top:0}html body[data-mode][data-mode][data-mode] #say{min-height:2.4em}html body[data-mode][data-mode][data-mode] #pal button{min-height:44px}
+html body[data-mode=title][data-mode][data-mode][data-mode] main{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr);padding-top:clamp(8px,3vh,40px)!important}
+html body[data-mode=title][data-mode][data-mode][data-mode] #logo{grid-column:1/-1;font-size:clamp(24px,min(7vw,10vh),76px)}
+html body[data-mode=title][data-mode][data-mode][data-mode] #wrap{width:var(--side,240px)}html body[data-mode=title][data-mode][data-mode][data-mode] #menu:not([hidden]){align-self:center;justify-self:center}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:740px){html body[data-mode][data-mode][data-mode] .pad button{min-height:42px}html body[data-mode][data-mode][data-mode] #lhow{min-height:1.3em}html body[data-mode][data-mode][data-mode] .panel .row{gap:6px}}
+@media(orientation:landscape) and (min-width:560px) and (max-height:639px){html body[data-mode][data-mode][data-mode] header{padding-top:8px}html body[data-mode][data-mode][data-mode] #tip{display:none}html body[data-mode][data-mode][data-mode] .panel{padding:10px 12px}}
+@media(orientation:landscape) and (min-width:560px) and (max-height:479px){
+html body[data-mode][data-mode][data-mode]{font-size:18px}html body[data-mode][data-mode][data-mode] header{padding:6px 14px 2px}html body[data-mode][data-mode][data-mode] h1:not(#logo){font-size:16px}html body[data-mode][data-mode][data-mode] main{padding-inline:14px!important;gap:0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+html body[data-mode][data-mode][data-mode] button:not(#dir,#net button){min-height:36px;padding-block:5px;font-size:10px}html body[data-mode][data-mode][data-mode] h2{font-size:12px;margin-bottom:4px}html body[data-mode][data-mode][data-mode] .panel p{margin-bottom:6px}html body[data-mode][data-mode][data-mode] .row{gap:4px}html body[data-mode][data-mode][data-mode] .panel .row button{padding-inline:7px;font-size:9px}
+html body[data-mode][data-mode][data-mode] .pad{gap:7px 4px;margin-bottom:9px}html body[data-mode][data-mode][data-mode] #gsay,html body[data-mode][data-mode][data-mode] #lhow,html body[data-mode][data-mode][data-mode] #say{min-height:0}html body[data-mode][data-mode][data-mode] .move{min-height:0;margin-bottom:8px}html body[data-mode][data-mode][data-mode] .big{font-size:24px;padding:10px 6px 8px;min-width:70px}
+html body[data-mode][data-mode][data-mode] .talk p{min-height:0;padding:5px 8px}html body[data-mode][data-mode][data-mode] .buddy{width:48px;height:auto}html body[data-mode][data-mode][data-mode] .talk{gap:8px;margin-bottom:6px}html body[data-mode][data-mode][data-mode] #levels button{min-height:52px;gap:3px}html body[data-mode][data-mode][data-mode] #levels{gap:8px 4px;margin-bottom:8px}
+html body[data-mode][data-mode][data-mode] .stars i{width:11px}html body[data-mode][data-mode][data-mode] #rstars i{width:32px}html body[data-mode][data-mode][data-mode] .hud small{font-size:16px}html body[data-mode][data-mode][data-mode] .hud{font-size:11px;margin-bottom:4px}
+html body[data-mode][data-mode][data-mode] #edit:not([hidden]){display:flex;flex-direction:column}html body[data-mode][data-mode][data-mode] #edit>*{flex:none}html body[data-mode][data-mode][data-mode] #edit #net{width:100%}html body[data-mode][data-mode][data-mode] #pal{order:-1;position:sticky;top:-10px;z-index:3;background:var(--paper);margin:-10px 0 4px;padding:8px 0 6px}
+html body[data-mode=title][data-mode][data-mode][data-mode] #menu:not([hidden]){gap:10px}html body[data-mode=title][data-mode][data-mode][data-mode] #menu button{font-size:13px}html body[data-mode=title][data-mode][data-mode][data-mode] #menu .go{font-size:17px;min-height:60px}html body[data-mode=title][data-mode][data-mode][data-mode] #menu small{font-size:16px;margin-top:3px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -837,7 +862,8 @@ function react(name, text) {                 // he stops and answers when someth
   if (!hero.plan || hero.x < 60 || hero.x > innerWidth - 60) return;
   hero.acts = []; hero.stop = -1; startAct([REPLY[hero.plan[0]] || name, text]); hero.hop = .4;
 }
-const heroSize = () => document.body.classList.contains('won') ? 1 : innerWidth >= 700 && innerHeight >= 800 ? 1.5 : 1;
+const wide = matchMedia('(orientation:landscape) and (min-width:560px)');   // cube left, panel right
+const heroSize = () => wide.matches ? (innerHeight < 480 ? .5 : innerHeight < 640 ? .75 : innerHeight < 900 ? 1 : 1.5) : document.body.classList.contains('won') ? 1 : innerWidth >= 700 && innerHeight >= 800 ? 1.5 : 1;
 function summon() {                           // run to the spot under the cube, umbrella ready
   const b = $('wrap').getBoundingClientRect(), to = b.left + b.width / 2, w = innerWidth;
   if (!hero.plan || hero.plan[0].startsWith('ride') || hero.x < -60 || hero.x > w + 60) hero.x = Math.random() < .5 ? -60 : w + 60;
@@ -852,7 +878,7 @@ function heroStep(now) {
     if (!hero.bag.length) { hero.bag = PLANS.slice(hero.met ? 0 : 1).sort(() => Math.random() - .5); if (!hero.met) hero.bag.push(PLANS[0]); hero.met = true; }
     hero.plan = hero.bag.pop(); hero.acts = hero.plan.slice(1);
     hero.dir = hero.plan[0].startsWith('ride') || Math.random() < .6 ? 1 : -1;      // the bike always rides right, so its logo reads properly
-    hero.x = hero.dir > 0 ? -110 * size : w + 110 * size; hero.stop = hero.acts.length ? w * (.2 + Math.random() * .6) : -1; hero.doing = '';
+    hero.x = hero.dir > 0 ? -110 * size : w + 110 * size; hero.stop = hero.acts.length ? w * (wide.matches && mode !== 'title' ? .1 + Math.random() * .26 : .2 + Math.random() * .6) : -1; hero.doing = '';
     if (calm) { hero.plan = ['run', ['wave', 'Hi!']]; hero.acts = []; hero.x = w * .8; startAct(['wave', 'Hi!']); hero.t = 1e9; }
   }
   const go = hero.plan[0], riding = go.startsWith('ride');
@@ -900,20 +926,20 @@ function bitStep(now) {
   const dt = Math.min(.033, (now - bitLast) / 1000) / 3; bitLast = now;
   if (!bits.length) return;
   const W = innerWidth, H = innerHeight, size = heroSize(), pose = MASCOT[hero.doing || (hero.plan ? hero.plan[0] : 'run')], here = !!hero.plan && hero.x > -120 && hero.x < W + 120;
-  const top = H - 48 - pose.h * size, brolly = here && hero.doing === 'umbrella', half = brolly ? 20 : pose.w * size * .4, moving = here && !hero.doing, pace = hero.dir * (hero.rush || SPEED[hero.plan ? hero.plan[0] : 'run']);
+  const top = H - 48 - pose.h * size, brolly = here && hero.doing === 'umbrella', half = brolly ? 20 * size : pose.w * size * .4, moving = here && !hero.doing, pace = hero.dir * (hero.rush || SPEED[hero.plan ? hero.plan[0] : 'run']);
   const thud = v => { if (v > 170 && now - tick > 70) { tick = now; beep([90 + Math.random() * 130], .025); } };
   for (let k = 0; k < 3; k++) {
     for (const p of bits) {
       p.age += dt; p.s = p.end + (p.from - p.end) * Math.max(0, 1 - p.age / .55); p.r = p.s * .6; p.pit += (.5 - p.pit) * dt * 3;
       p.vy += 1500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a -= p.w * dt * (Math.cos(p.yaw) < 0 ? -1 : 1);
       if (brolly) {                          // bounce off the umbrella
-        const dx = p.x - hero.x, dy = p.y - (top + 57), d = Math.hypot(dx, dy) || 1, R = 57 + p.r;
-        if (d < R && p.y < top + 32) {
+        const dx = p.x - hero.x, dy = p.y - (top + 57 * size), d = Math.hypot(dx, dy) || 1, R = 57 * size + p.r;
+        if (d < R && p.y < top + 32 * size) {
           const nx = dx / d, ny = dy / d, v = p.vx * nx + p.vy * ny; p.x += nx * (R - d); p.y += ny * (R - d);
           if (v < 0) { thud(-v); if (v < -200) hero.hop = Math.max(hero.hop, .2); p.vx -= 1.5 * v * nx; p.vy -= 1.5 * v * ny; p.vx += (Math.sign(dx) || 1) * 25; p.w = p.vx / p.r; }
         }
       }
-      if (here && p.y + p.r > top + (brolly ? 62 : 8) && Math.abs(p.x - hero.x) < half + p.r) {       // bump into him, his bike or his desk
+      if (here && p.y + p.r > top + (brolly ? 62 : 8) * size && Math.abs(p.x - hero.x) < half + p.r) {       // bump into him, his bike or his desk
         const side = Math.sign(p.x - hero.x) || 1;
         if (moving && side === hero.dir) { p.vx = pace * (1.15 + Math.random() * .7); p.vy = Math.min(p.vy, -140 - Math.random() * 330); p.x += side * 3; thud(200); }
         else if (!moving) { p.x = hero.x + side * (half + p.r); p.vx = side * Math.max(30, Math.abs(p.vx) * .5); }
