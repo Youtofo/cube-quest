@@ -30,7 +30,7 @@ button:disabled{cursor:not-allowed;color:#6d6676;background:#d8d2c8}
 #tip{position:absolute;left:0;right:0;bottom:0;margin:0;font-size:20px;line-height:1;pointer-events:none}
 #ring{position:absolute;inset:-7%;width:114%;height:114%;pointer-events:none;opacity:0;transition:opacity .25s steps(3)}#ring.on{opacity:1}
 #bits{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.won #bits{z-index:5}.won #hero{z-index:6}.won .top,.won #rstars+br,.won #play>p,.won #chips,.won #lpad,.won #lchips,.won #gsay{display:none}
+.won #bits{z-index:5}.won #hero{z-index:6}.won #gmin,.won .top,.won #rstars+br,.won #play>p,.won #chips,.won #lpad,.won #lchips,.won #gsay{display:none}
 .panel{background:var(--paper);padding:18px;margin:var(--px);box-shadow:0 calc(-1*var(--px)) var(--ink),0 var(--px) var(--ink),calc(-1*var(--px)) 0 var(--ink),var(--px) 0 var(--ink)}
 h2{margin:0 0 6px;font-size:15px;line-height:1.4}
 .panel p{margin:0 0 12px}
@@ -128,22 +128,41 @@ html body[data-mode][data-mode] #menu button{min-height:0;padding:4px 8px}html b
 #lesson .buddy{width:52px;height:auto}#lesson .talk p{padding:6px 8px;min-height:0;font-size:19px;line-height:1.1}#lesson .talk{margin-bottom:8px}
 .move{min-height:0;margin-bottom:8px}.big{font-size:26px;padding:12px 8px 8px;min-width:80px}#rstars i{width:34px}#result .buddy{max-height:84px;width:auto}#levels button{min-height:62px;font-size:15px}
 }
-@media(max-width:379px){header button{font-size:8px;padding-inline:6px}h1#screen{font-size:12px}}
+@media(max-width:379px){html body.mini[data-mode][data-mode][data-mode] #game h2{display:none}html body.mini #game .top{justify-content:space-between}#lgo button{font-size:8px!important}header button{font-size:8px;padding-inline:6px}h1#screen{font-size:12px}}
 @media(orientation:portrait) and (max-height:740px){#play:not([hidden]){display:flex;flex-direction:column}#play>*{flex:none}#play>p{order:2}#play>#chips{order:3}html body[data-mode][data-mode]{--top:54px}#menu small{font-size:17px!important}html body[data-mode][data-mode] #menu .go{font-size:17px}html body[data-mode][data-mode] #menu button{font-size:13px}}
-/* Scanner: an 8-bit camera where the big cube was, with the cube small beside it */
-#lens{width:var(--lens,240px);flex:none;background:#e0203c;padding:0 8px 8px;box-sizing:border-box;box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),inset 4px 4px #ff7a8c,inset -4px -4px #98142c}
-#lens>div{display:flex;align-items:center;gap:8px;height:32px;color:#fff;font:10px/1 "Press Start 2P","Courier New",monospace;white-space:nowrap;text-shadow:2px 2px 0 var(--ink);text-transform:uppercase;padding-left:4px}
-#lens>div i{width:10px;height:10px;background:#ffcd3c;box-shadow:0 0 0 3px var(--ink);flex:none;animation:led .8s steps(2) infinite}#lens[data-kind=ok] i{background:#5aff8c}#lens[data-kind=bad] i{background:#fff}@keyframes led{50%{opacity:.35}}
-#eye{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;background:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+/* Scanner: a big 8-bit camera; its own click button, the cube and the six sides are part of the camera */
+#lens{width:var(--lens,300px);flex:none;background:#e0203c;padding:0 8px 8px;box-sizing:border-box;box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),inset 4px 4px #ff7a8c,inset -4px -4px #98142c}
+#lbar{display:flex;align-items:center;gap:8px;height:32px;color:#fff;font:10px/1 "Press Start 2P","Courier New",monospace;white-space:nowrap;text-shadow:2px 2px 0 var(--ink);text-transform:uppercase;padding:0 4px}
+#lbar small{font:19px/1 VT323,"Courier New",monospace;text-transform:none;text-shadow:1px 1px 0 var(--ink);overflow:hidden}#lbar b{margin-left:auto;font-weight:400}
+#lbar i{width:10px;height:10px;background:#ffcd3c;box-shadow:0 0 0 3px var(--ink);flex:none;animation:led .8s steps(2) infinite}#lens[data-kind=ok] i{background:#5aff8c}#lens[data-kind=bad] i{background:#fff}@keyframes led{50%{opacity:.35}}
+#leye{position:relative;background:var(--ink);box-shadow:0 0 0 3px var(--ink);display:grid;place-items:center}
+#lturn{position:absolute;inset:0 0 auto;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;height:calc(var(--eye,240px)*.125);background:var(--gold);color:var(--ink);box-shadow:0 3px var(--ink);overflow:hidden;font-size:clamp(11px,calc(var(--eye,240px)*.07),25px);line-height:1;white-space:nowrap}#lturn[hidden]{display:none}
+#lturn i{width:1.1em;height:1.1em;flex:none;background:var(--ink);clip-path:polygon(0 35%,50% 35%,50% 0,65% 0,65% 15%,80% 15%,80% 35%,100% 35%,100% 65%,80% 65%,80% 85%,65% 85%,65% 100%,50% 100%,50% 65%,0 65%)}#lturn i[data-to=left]{transform:scaleX(-1)}#lturn i[data-to=down]{transform:rotate(90deg)}#lturn i[data-to=up]{transform:rotate(-90deg)}#lturn i[data-to=""]{display:none}
+#eye{display:block;width:var(--eye,240px);height:var(--eye,240px);image-rendering:pixelated}
+#lmsg{position:absolute;inset:auto 6px 6px;background:var(--paper);color:var(--ink);padding:8px 10px;box-shadow:0 0 0 3px var(--ink);font-size:19px;line-height:1.05;text-align:center}#lmsg p{margin:0 0 4px}#lmsg button{min-height:34px;padding:4px 10px;font-size:10px}
 #video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-html body[data-mode=scan][data-mode][data-mode] #stage{display:flex;align-items:center;justify-content:center;gap:14px}[data-mode=scan] #wrap{width:var(--mini,90px)!important;flex:none;pointer-events:none}[data-mode=scan] #tip,[data-mode=scan] #ring{display:none}
-@media(orientation:landscape) and (min-width:560px) and (max-height:479px){html body[data-mode=scan][data-mode][data-mode] #stage{align-items:flex-start;padding-top:4px;box-sizing:border-box}}
-#slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:420px;margin:0 2px 12px}
-html body[data-mode][data-mode][data-mode] #slots button{min-height:0;aspect-ratio:1;margin:0;padding:3px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--ink);box-shadow:none}#slots i{display:block}
-#slots .past{outline:3px solid #2ab573}#slots .now{outline:4px solid var(--gold);animation:blink .8s steps(2) infinite}
+#lside{height:var(--bez,84px);padding-top:8px;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:6px}
+html body[data-mode=scan][data-mode][data-mode][data-mode] #sshot{width:calc(var(--bez,84px) - 16px);height:calc(var(--bez,84px) - 16px);min-height:0;margin:0;padding:0;background:var(--gold);font-size:10px;box-shadow:inset 0 -5px #0003,inset 0 0 0 4px #fff8;clip-path:polygon(25% 0,75% 0,75% 8%,92% 8%,92% 25%,100% 25%,100% 75%,92% 75%,92% 92%,75% 92%,75% 100%,25% 100%,25% 92%,8% 92%,8% 75%,0 75%,0 25%,8% 25%,8% 8%,25% 8%)}
+#sshot:disabled{background:#d8d2c8!important}
+html body[data-mode=scan][data-mode][data-mode] #stage{display:flex;align-items:center;justify-content:center}[data-mode=scan] #wrap{width:var(--mini,70px)!important;pointer-events:none;margin:auto}[data-mode=scan] #tip,[data-mode=scan] #ring{display:none}
+#slots{display:grid;grid-template-columns:repeat(3,var(--slot,28px));gap:7px}
+html body[data-mode][data-mode][data-mode] #slots button{min-height:0;width:var(--slot,28px);height:var(--slot,28px);min-height:0!important;margin:0;padding:2px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink);box-shadow:none}#slots i{display:block}
+#slots .past{outline:2px solid #5aff8c}#slots .now{outline:3px solid var(--gold);animation:blink .8s steps(2) infinite}
+html body[data-mode][data-mode][data-mode] #scan{padding:6px 8px;display:flex;gap:2px;align-items:center;overflow:hidden}html body[data-mode][data-mode][data-mode] #scan[hidden]{display:none}
+html body[data-mode][data-mode][data-mode] #scan button{flex:1 1 auto;min-height:34px;padding:2px 6px;font:19px/1 VT323,"Courier New",monospace!important;white-space:nowrap}
 #net .ask{outline:4px solid #e0203c;z-index:1;animation:blink .8s steps(2) infinite}#net .ask::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);text-shadow:1px 1px #fff,-1px -1px #fff}
-#scango{display:block;width:calc(100% - 8px);margin-bottom:12px}#scango::before{content:"";display:inline-block;width:16px;height:12px;margin-right:12px;vertical-align:-2px;background:radial-gradient(#ffcd3c 0 2px,#fff 2px 4px,var(--ink) 4px)}
-@media(orientation:portrait) and (max-width:759px),(max-width:559px){#scan h2{font-size:11px}#scan p{line-height:1.05}#slots{margin-bottom:8px;max-width:330px}#scango{order:-2;margin-bottom:22px!important}}
+/* Solver start: two choices */
+#start>button{display:block;width:calc(100% - 8px);min-height:84px;font-size:16px;margin-bottom:14px}#start small{display:block;font:20px/1.1 VT323,"Courier New",monospace;margin-top:6px}#saved{align-items:center}#saved span{flex:1 1 auto}
+/* Play: the window shrinks to one bar and the cube takes the space */
+#gmin{flex:none;min-height:34px;padding:4px 10px;font-size:10px;order:3}#gmin::after{content:"";display:inline-block;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0;vertical-align:1px}#gmin span{display:none}
+.mini #gmin{background:var(--gold)}.mini #gmin span{display:inline;margin-right:8px}.mini #gmin::after{border:6px solid transparent;border-bottom-color:var(--ink);border-top:0}
+.mini #padbox,.mini #gsay{display:none}.mini #game{cursor:pointer}
+html body.mini[data-mode][data-mode][data-mode] #game{padding:5px 8px;overflow:hidden}html body.mini[data-mode][data-mode][data-mode] #game .top{flex-wrap:nowrap;align-items:center;gap:10px;height:100%}html body.mini[data-mode][data-mode][data-mode] #game h2{margin:0;font-size:10px;line-height:1.4;flex:1}
+html body.mini[data-mode][data-mode][data-mode] #game .hud{margin:0;font-size:10px;gap:12px;flex:none}.mini #wrap{max-width:none}
+#ldock{position:sticky;bottom:-18px;z-index:2;background:var(--paper);padding:6px 0 8px}#ldock p{margin-bottom:6px!important;min-height:0!important}#lgo{display:flex;gap:4px}#lgo button{white-space:nowrap}#lgo button{flex:1 1 auto}
+@media(max-width:559px){#start>button{min-height:62px!important;font-size:13px!important;padding:6px;margin-bottom:10px}#start small{font-size:18px;margin-top:3px}#start h2{font-size:12px}#saved{gap:4px}}
+@media(orientation:landscape) and (max-height:479px){#start>button{margin-bottom:8px}}
+@media(orientation:portrait),(max-width:559px){html body.mini[data-mode][data-mode][data-mode]{--win:60px}html body[data-mode=scan][data-mode][data-mode]{--win:60px}#lgo button{min-height:42px;font-size:10px!important;padding-inline:4px}#ldock{bottom:-12px}}
 /* Landscape: cube on the left, panel on the right, and --zone kept free above the road for Shivam */
 body{--zone:200px}@media(max-height:639px){body{--zone:150px}}@media(max-height:479px){body{--zone:84px}}@media(min-height:900px){body{--zone:290px}}
 @media(orientation:landscape) and (min-width:560px){
@@ -174,6 +193,12 @@ html body[data-mode][data-mode][data-mode] #edit:not([hidden]){display:grid;grid
 #edit h2{font-size:12px}#edit p{margin-bottom:8px}#edit .row{gap:2px}#edit .row button{font-size:10px;padding-inline:9px}html body[data-mode][data-mode][data-mode] #pal button{font:17px VT323,monospace}#pal{gap:6px}
 }
 @media(orientation:landscape) and (max-height:479px){html body[data-mode][data-mode][data-mode] #pal button{font:18px VT323,monospace!important}html body[data-mode][data-mode][data-mode] .pad{gap:6px 4px;margin-bottom:6px}html body[data-mode][data-mode][data-mode] .pad button{min-height:33px}html body[data-mode][data-mode][data-mode] #gsay{margin-bottom:4px;line-height:1.05}}
+@media(orientation:landscape) and (min-width:560px){
+html body.mini[data-mode][data-mode][data-mode][data-mode] main{grid-template:minmax(0,1fr)/minmax(0,1fr);padding-bottom:calc(var(--zone)*.55)!important}html body.mini[data-mode][data-mode][data-mode][data-mode] #stage{grid-area:1/1}html body.mini[data-mode][data-mode][data-mode][data-mode] #game{grid-area:1/1;align-self:end;justify-self:end;z-index:2;height:54px;margin-bottom:calc(var(--zone)*.45 + 4px)}html body.mini[data-mode][data-mode][data-mode][data-mode] #game h2{display:none}
+html body[data-mode=scan][data-mode][data-mode][data-mode] main{grid-template:minmax(0,1fr)/minmax(0,1fr) 150px;gap:0 14px}html body[data-mode=scan][data-mode][data-mode][data-mode] #scan{flex-direction:column;align-items:stretch}
+#lens{display:grid;grid-template:32px auto/auto minmax(0,1fr)}#lbar{grid-column:1/-1}#lside{height:var(--eye,240px);padding:0 0 0 8px;grid-template:minmax(0,1fr) auto auto/1fr}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:479px){#ldock{bottom:-10px}#lside{grid-template:minmax(0,1fr) auto/1fr auto}#slots{grid-column:1/-1;grid-template-columns:repeat(6,var(--slot,24px))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -190,7 +215,11 @@ html body[data-mode][data-mode][data-mode] #edit:not([hidden]){display:grid;grid
 <main>
   <h1 id="logo">Cube Quest</h1>
   <div id="stage">
-    <div id="lens" hidden><div><i></i><span id="lstat" role="status"></span></div><canvas id="eye" width="120" height="120" role="img" aria-label="Camera picture"></canvas><video id="video" playsinline muted></video></div>
+    <div id="lens" hidden>
+      <div id="lbar"><i></i><span id="lstat" role="status"></span><small id="lhold"></small><b id="sname"></b></div>
+      <div id="leye"><canvas id="eye" width="120" height="120" role="img" aria-label="Camera picture"></canvas><video id="video" playsinline muted></video><p id="lturn" role="status" hidden><i></i><span></span></p><div id="lmsg" hidden><p id="ssay" role="status"></p><button class="go" id="sretry">Try again</button></div></div>
+      <div id="lside"><div id="lcube"></div><button id="sshot" aria-label="Take the picture">Click</button><div id="slots" role="group" aria-label="The six sides"></div></div>
+    </div>
     <div id="wrap">
       <canvas id="cube" width="176" height="176" role="img" aria-label="3D view of the cube. Drag to look around."></canvas>
       <canvas id="ring" width="104" height="104" aria-hidden="true"></canvas>
@@ -215,7 +244,7 @@ html body[data-mode][data-mode][data-mode] #edit:not([hidden]){display:grid;grid
   </section>
 
   <section class="panel" id="game" hidden>
-    <div class="top"><h2 id="gname"></h2><div class="hud"><div><small>Time</small><span id="gtime"></span></div><div><small>Moves</small><span id="gmoves"></span></div></div></div>
+    <div class="top"><h2 id="gname"></h2><div class="hud"><div><small>Time</small><span id="gtime"></span></div><div><small>Moves</small><span id="gmoves"></span></div></div><button id="gmin"><span>Open</span></button></div>
     <p id="gsay" role="status"></p>
     <div id="padbox">
       <div class="pad" role="group" aria-label="Turn a side"></div>
@@ -245,19 +274,18 @@ html body[data-mode][data-mode][data-mode] #edit:not([hidden]){display:grid;grid
     <h2 id="lname"></h2><p id="lstep"></p>
     <div class="talk"><canvas class="buddy" id="me2"></canvas><p id="lsay"></p></div>
     <div id="lchips" aria-label="Moves"></div>
-    <p id="lhow" role="status"></p>
+    <div id="ldock"><p id="lhow" role="status"></p>
+    <div id="lgo"><button id="lback">Move back</button><button id="lmove">Next move</button><button id="lnext">Next step</button></div></div>
     <div class="pad" id="lpad" role="group" aria-label="Turn a side"></div>
     <div class="row">
-      <button id="lprev">Back</button>
-      <button id="lnext">Next step</button>
-      <button id="watch">Show me</button>
+      <button id="lprev">Step back</button>
+      <button id="watch">Play all moves</button>
       <button id="again">Restart step</button>
       <button id="tolearn">All lessons</button>
     </div>
   </section>
 
   <section class="panel" id="edit" hidden>
-    <button class="go" id="scango">Scan my cube</button>
     <h2 id="where"></h2>
     <p id="say" role="status"></p>
     <div id="net" role="group" aria-label="All six faces, unfolded"></div>
@@ -268,34 +296,38 @@ html body[data-mode][data-mode][data-mode] #edit:not([hidden]){display:grid;grid
       <button class="go" id="solve">Solve</button>
       <button id="undo">Undo</button>
       <button id="erase">Erase box</button>
-      <button id="reset">Clear all</button>
+      <button id="reset">Reset</button>
       <button id="random">Random cube</button>
+      <button id="sshots" hidden>Save scan photos</button>
+      <button id="eback">Back</button>
     </div>
   </section>
 
-  <section class="panel" id="scan" hidden>
-    <h2 id="sname"></h2>
-    <p id="ssay" role="status"></p>
-    <div id="slots" role="group" aria-label="The six sides"></div>
-    <div class="row">
-      <button class="go" id="sshot">Take it now</button>
-      <button class="go" id="sretry" hidden>Try again</button>
-      <button id="sflip" hidden>Flip camera</button>
-      <button id="sphoto">Use photos</button>
-      <button id="sback">Back</button>
-    </div>
+  <section class="panel" id="scan" aria-label="Scanner buttons" hidden>
+    <button id="sphoto">Add photos</button>
+    <button id="sflip" hidden>Flip cam</button>
+    <button id="sreset">Reset</button>
+    <button id="sback">Back</button>
     <input type="file" id="sfile" accept="image/*" multiple hidden>
+  </section>
+
+  <section class="panel" id="start" hidden>
+    <h2>Add your cube</h2>
+    <button class="go" id="scango">Scan cube<small>Show all 6 sides, any way up</small></button>
+    <button id="byhand">Enter manually<small>Pick the colour of each box</small></button>
+    <div class="row" id="saved"><span id="savedsay"></span><button id="resume">Continue</button><button id="forget">Reset</button></div>
   </section>
 
   <section class="panel" id="play" hidden>
     <h2 id="ptitle"></h2>
-    <p>Hold your cube with the white centre on top and the green centre facing you. Keep it that way the whole time.</p>
+    <p id="hold">Hold your cube with the white centre on top and the green centre facing you. Keep it that way the whole time.</p>
     <div class="move"><div class="big" id="mv"></div><div id="how" role="status"></div></div>
     <div class="row">
       <button id="prev">Back</button>
       <button class="go" id="next">Next</button>
       <button id="auto">Auto play</button>
       <button id="back">Edit colours</button>
+      <button id="fresh">New cube</button>
     </div>
     <div id="chips" role="group" aria-label="All moves"></div>
   </section>
@@ -488,7 +520,29 @@ var Engine = (function () {
     const read = (F, t) => { const perm = [], seen = new Set(); let twist = 0; for (const f of F) { let hit = -1; for (let p = 0; p < F.length && hit < 0; p++) for (let o = 0; o < t; o++) if (F[p].every((g, n) => s[f[(n + o) % t]] === face(g))) { hit = p; twist += o; break; } if (hit < 0 || seen.has(hit)) return null; seen.add(hit); perm.push(hit); } if (twist % t) return null; let odd = 0; for (let i = 0; i < perm.length; i++) for (let j = 0; j < i; j++) if (perm[j] > perm[i]) odd ^= 1; return [odd]; };
     const c = read(CF, 3), e = c && read(EF, 2); return !!e && c[0] === e[0];
   }
-  return { possible, solve, prepare, turn, name, real, SOLVED, PERM };
+  // Every real cube that six separately read sides can make when each side may be held any of 4 ways.
+  // Lays the sides down one by one and gives up as soon as an edge or corner cannot exist or appears twice.
+  const SPIN = [[0,1,2,3,4,5,6,7,8], [6,3,0,7,4,1,8,5,2], [8,7,6,5,4,3,2,1,0], [2,5,8,1,4,7,0,3,6]], LAY = [0, 2, 1, 5, 4, 3];
+  const PIECE = new Int8Array(252).fill(-1);
+  CF.forEach((f, p) => { for (let o = 0; o < 3; o++) PIECE[face(f[o]) * 36 + face(f[(o + 1) % 3]) * 6 + face(f[(o + 2) % 3])] = p; });
+  EF.forEach((f, p) => { PIECE[216 + face(f[0]) * 6 + face(f[1])] = PIECE[216 + face(f[1]) * 6 + face(f[0])] = p + 8; });
+  const CLOSED = LAY.map((f, n) => [...CF, ...EF].filter(p => p.some(i => face(i) === f) && p.every(i => LAY.indexOf(face(i)) <= n)));
+  function fits(s) {
+    const t = s.slice(), spins = [0, 0, 0, 0, 0, 0], out = [], seen = new Set();
+    (function lay(n, used) {
+      if (n === 6) { const key = t.join(''); if (!seen.has(key) && real(t)) { seen.add(key); out.push({ s: t.slice(), spins: spins.slice() }); } return; }
+      const f = LAY[n];
+      for (let r = 0; r < 4; r++) {
+        for (let k = 0; k < 9; k++) t[f * 9 + k] = s[f * 9 + SPIN[r][k]];
+        let u = used, ok = true;
+        for (const p of CLOSED[n]) { const id = p.length > 2 ? PIECE[t[p[0]] * 36 + t[p[1]] * 6 + t[p[2]]] : PIECE[216 + t[p[0]] * 6 + t[p[1]]]; if (id < 0 || u >> id & 1) { ok = false; break; } u |= 1 << id; }
+        if (ok) { spins[f] = r; lay(n + 1, u); }
+      }
+      spins[f] = 0;
+    })(0, 0);
+    const turned = o => o.spins.filter(Boolean).length; return out.sort((a, b) => turned(a) - turned(b));
+  }
+  return { possible, solve, prepare, turn, name, real, fits, SOLVED, PERM, CF, EF };
 })();
 </script>
 <script id="scanner">
@@ -512,23 +566,35 @@ var Scan = (function () {
   /** Looks for the 3x3 grid. img = {data, w, h}; near = {x, y, size} is where the side should be; wide = a loose photo. */
   function find(img, near, wide) {
     const { data, w, h } = img, L = new Uint8Array(w * h); for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = (data[j] * 77 + data[j+1] * 151 + data[j+2] * 28) >> 8;
-    const at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : L[(y | 0) * w + (x | 0)];
-    const score = (x0, y0, s) => {          // dark lines between the stickers, flat colour inside them
-      const u = s / 3, reach = Math.max(1, u * .11), step = Math.max(1, u * .035); let sum = 0, good = 0;
-      for (let line = 1; line < 3; line++) for (let k = 0; k < 9; k++) for (let way = 0; way < 2; way++) {
-        const along = (Math.floor(k / 3) + .25 + (k % 3) * .25) * u, mid = line * u, g = d => way ? at(x0 + along, y0 + mid + d) : at(x0 + mid + d, y0 + along);
-        const a = (g(-u * .24) + g(-u * .32)) / 2, b = (g(u * .24) + g(u * .32)) / 2; let low = 255; for (let d = -reach; d <= reach; d += step) low = Math.min(low, g(d));
-        const drop = (Math.min(a, b) - low) / (Math.min(a, b) + 12); if (drop > .12) good++; sum += Math.max(0, Math.min(.6, drop));
+    // Darkest of each pixel and its neighbours, so even a hair-thin gap between two boxes is not stepped over
+    const E = L.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; let v = L[i]; if (L[i-1] < v) v = L[i-1]; if (L[i+1] < v) v = L[i+1]; if (L[i-w] < v) v = L[i-w]; if (L[i+w] < v) v = L[i+w]; E[i] = v; }
+    const pos = (x, y) => (y < 0 ? 0 : y >= h ? h - 1 : y | 0) * w + (x < 0 ? 0 : x >= w ? w - 1 : x | 0), WAYS = [0, 1];
+    // A line between boxes is darker than both boxes beside it, all the way along; the weakest of the four lines counts most
+    const score = (x0, y0, s, fine, loose) => {
+      if (!loose && (x0 < 1 || y0 < 1 || x0 + s > w - 2 || y0 + s > h - 2)) return 0;
+      const u = s / 3, reach = Math.max(1, u * .1), step = fine ? 1.5 : 2.6; let sum = 0, weak = 9;
+      for (const way of WAYS) for (let line = 1; line < 3; line++) {
+        let t = 0; const mid = line * u;
+        for (let k = 0; k < 9; k += fine ? 1 : 2) {
+          const along = (Math.floor(k / 3) + .2 + (k % 3) * .3) * u, g = d => way ? pos(x0 + along, y0 + mid + d) : pos(x0 + mid + d, y0 + along), a = Math.min(L[g(-u * .22)], L[g(-u * .32)]), b = Math.min(L[g(u * .22)], L[g(u * .32)]); let low = 255;
+          for (let d = -reach; d <= reach; d += step) { const v = E[g(d)]; if (v < low) low = v; }
+          const drop = (Math.min(a, b) - low) / (Math.min(a, b) + 12); t += Math.max(0, Math.min(.5, drop)) * .5 + (drop > .1 ? .5 : 0);
+        }
+        t /= fine ? 9 : 5; sum += t; if (t < weak) weak = t;
       }
-      return good / 36 * .6 + sum / 36 / .6 * .4;
+      return (sum / 4 * .5 + weak * .5) / .75;
     };
-    let best = { score: -1 }; const tries = [];
-    const go = (cx, cy, size, span, steps, sizes) => { for (const m of sizes) for (let i = -steps; i <= steps; i++) for (let j = -steps; j <= steps; j++) { const s = size * m, x = cx + i / steps * span * size - s / 2, y = cy + j / steps * span * size - s / 2, v = score(x, y, s) - (wide ? 0 : (Math.abs(i) + Math.abs(j)) / steps * .03); tries.push({ x, y, size: s, score: v }); if (v > best.score) best = { x, y, size: s, score: v }; } };
-    const cx = near.x + near.size / 2, cy = near.y + near.size / 2;
-    if (wide) { for (let m = 1; m > .3; m *= .93) go(cx, cy, near.size * m, Math.min(.5, (Math.max(w, h) / (near.size * m) - 1) / 2 + .03), 9, [1]); tries.sort((a, b) => b.score - a.score); for (const t of tries.slice(0, 12)) go(t.x + t.size / 2, t.y + t.size / 2, t.size, .06, 3, [.95, .98, 1, 1.02, 1.05]); }
-    else { go(cx, cy, near.size, .1, 3, [.74, .8, .86, .92, .98, 1.04]); const t = best; go(t.x + t.size / 2, t.y + t.size / 2, t.size, .03, 2, [.97, 1, 1.03]); }
-    best.cells = Array.from({ length: 9 }, (_, k) => cell(img, best.x + (k % 3 + .5) * best.size / 3, best.y + (Math.floor(k / 3) + .5) * best.size / 3, best.size / 3, k === 4));
-    best.flat = best.cells.filter(c => c.flat).length; return best;
+    const read = b => { b.cells = Array.from({ length: 9 }, (_, k) => cell(img, b.x + (k % 3 + .5) * b.size / 3, b.y + (Math.floor(k / 3) + .5) * b.size / 3, b.size / 3, k === 4)); b.flat = b.cells.filter(c => c.flat).length; return b; };
+    const M = Math.min(w, h), cx0 = near.x + near.size / 2, cy0 = near.y + near.size / 2, tries = [], sizes = []; for (let m = wide ? M * .98 : near.size * 1.3; m > (wide ? M * .32 : near.size * .5); m *= .94) sizes.push(m);
+    for (const s of sizes) { const gap = s * .045, span = wide ? M : near.size * .42; for (let y = cy0 - span; y <= cy0 + span; y += gap) for (let x = cx0 - span; x <= cx0 + span; x += gap) { const v = score(x - s / 2, y - s / 2, s); if (v > .45) tries.push({ x: x - s / 2, y: y - s / 2, size: s, score: v }); } }
+    tries.sort((a, b) => b.score - a.score); const tops = [];
+    for (const t of tries) { if (tops.length > 7) break; if (tops.some(o => Math.abs(o.x - t.x) + Math.abs(o.y - t.y) + Math.abs(o.size - t.size) < t.size * .14)) continue; tops.push(t); }
+    const polish = t => { let b = { ...t, score: score(t.x, t.y, t.size, true) }; for (const k of [.03, .015]) { const o = b; for (const m of [1 - k, 1, 1 + k]) for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const s = o.size * m, x = o.x + (o.size - s) / 2 + i * k * .6 * o.size, y = o.y + (o.size - s) / 2 + j * k * .6 * o.size, v = score(x, y, s, true); if (v > b.score) b = { x, y, size: s, score: v }; } } read(b); b.worth = b.score * (.4 + .6 * b.flat / 9); return b; };
+    const list = tops.map(polish).sort((a, b) => b.worth - a.worth); let best = list[0];
+    if (!best) { best = read({ x: near.x, y: near.y, size: near.size, score: 0, worth: 0 }); best.ok = false; return best; }
+    // The same grid moved by one box must fit clearly worse, or we might be reading the wrong boxes
+    let rival = 0; for (const [i, j] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]) { const o = { x: best.x + i * best.size / 3, y: best.y + j * best.size / 3, size: best.size, score: 0 }; o.score = score(o.x, o.y, o.size, true, true); if (o.score > .4) { read(o); rival = Math.max(rival, o.score * (.4 + .6 * o.flat / 9)); } }
+    best.rival = rival; best.ok = best.score > .62 && best.flat >= 8 && best.worth - rival > .12 && (wide || Math.hypot(best.x + best.size / 2 - cx0, best.y + best.size / 2 - cy0) < near.size * .24); return best;
   }
   function cell({ data, w, h }, cx, cy, u, logo) {  // middle of the sticker, without the shiny spots
     const list = []; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) { if (logo && Math.max(Math.abs(i), Math.abs(j)) < 3) continue; const x = Math.round(cx + i * u * .065), y = Math.round(cy + j * u * .065); if (x < 0 || y < 0 || x >= w || y >= h) continue; const k = (y * w + x) * 4; list.push([data[k], data[k+1], data[k+2], data[k] * 77 + data[k+1] * 151 + data[k+2] * 28]); }
@@ -546,32 +612,103 @@ var Scan = (function () {
     const out = Array(n); for (let j = 1; j <= n; j++) out[p[j] - 1] = j - 1; return out;
   }
   const SPIN = [[0,1,2,3,4,5,6,7,8], [6,3,0,7,4,1,8,5,2], [8,7,6,5,4,3,2,1,0], [2,5,8,1,4,7,0,3,6]];
-  /** faces[f] = nine rgb readings of side f. Returns {s, doubt, turned, ok}: 54 colours, the unsure ones, sides that were held rotated. */
-  function settle(faces, real) {
-    const P = faces.map(f => f.map(point)), ids = []; for (let i = 0; i < 54; i++) if (i % 9 !== 4) ids.push(i);
-    const p = i => P[Math.floor(i / 9)][i % 9]; let mid = P.map(f => f[4]), got, dist;
-    for (let round = 0; round < 6; round++) {
-      dist = ids.map(i => mid.map(m => Math.pow(far(p(i), m), 1.4)));
-      got = match(dist.map(d => Array.from({ length: 48 }, (_, k) => d[k >> 3]))).map(k => k >> 3);
-      mid = P.map((f, c) => { const own = ids.filter((_, k) => got[k] === c).map(p), all = [f[4], ...own], q = [0, 1, 2].map(n => all.map(a => a[n]).sort((a, b) => a - b)[all.length >> 1]); return q.map((v, n) => v * .75 + f[4][n] * .25); });
-    }
-    const s = Array.from({ length: 54 }, (_, i) => Math.floor(i / 9)); ids.forEach((i, k) => { s[i] = got[k]; });
-    const gap = ids.map((i, k) => { const d = mid.map(m => far(p(i), m)), own = d[got[k]]; return { i, k, gap: Math.min(...d.filter((_, c) => c !== got[k])) - own }; }).sort((a, b) => a.gap - b.gap);
-    const unsure = gap.filter(g => g.gap < 9).map(g => g.i), done = (t, turned, extra = []) => ({ s: t, turned, ok: true, doubt: [...new Set([...unsure, ...extra])] });
-    if (real(s)) return done(s, []);
-    // A side held the wrong way round: turn as few sides as possible
-    const spun = (t, r) => { const o = t.slice(); r.forEach((n, f) => { if (n) SPIN[n].forEach((from, k) => { o[f * 9 + k] = t[f * 9 + from]; }); }); return o; };
-    const turns = []; for (let n = 1; n < 4096; n++) { const r = [0, 1, 2, 3, 4, 5].map(f => n >> (2 * f) & 3); turns.push([r.filter(Boolean).length, r]); } turns.sort((a, b) => a[0] - b[0]);
-    for (const [, r] of turns) { const t = spun(s, r); if (real(t)) return done(t, r.map((n, f) => n ? f : -1).filter(f => f >= 0)); }
-    // Two boxes swapped by similar colours: try the least certain pairs, cheapest first
-    const D = (k, c) => far(p(ids[k]), mid[c]), few = gap.slice(0, 18), swaps = [];
-    for (let a = 0; a < few.length; a++) for (let b = a + 1; b < few.length; b++) { const x = few[a], y = few[b], cx = s[x.i], cy = s[y.i]; if (cx !== cy) swaps.push([D(x.k, cy) + D(y.k, cx) - D(x.k, cx) - D(y.k, cy), x.i, y.i]); }
-    swaps.sort((a, b) => a[0] - b[0]); const flip = (t, [, a, b]) => { const o = t.slice(); [o[a], o[b]] = [o[b], o[a]]; return o; };
-    for (const w of swaps) if (w[0] < 45) { const t = flip(s, w); if (real(t)) return done(t, [], [w[1], w[2]]); }
-    for (let i = 0; i < Math.min(40, swaps.length); i++) for (let j = i + 1; j < Math.min(40, swaps.length); j++) { const a = swaps[i], b = swaps[j]; if (a[0] + b[0] > 50 || [a[1], a[2]].some(v => v === b[1] || v === b[2])) continue; const t = flip(flip(s, a), b); if (real(t)) return done(t, [], [a[1], a[2], b[1], b[2]]); }
-    return { s, turned: [], ok: false, doubt: gap.slice(0, 12).map(g => g.i), order: gap.map(g => g.i) };
+  /** Has this very side been scanned already, held any way up? Returns its number or -1. */
+  function again(cells, faces) {
+    const P = cells.map(point); let best = 15, hit = -1;
+    faces.forEach((f, c) => { if (f) { const Q = f.map(point); for (const r of SPIN) { const d = r.reduce((t, from, k) => t + Math.min(60, far(P[k], Q[from])), 0) / 9; if (d < best) { best = d; hit = c; } } } });
+    return hit;
   }
-  return { find, guess, settle, point, far, SPIN };
+  /** Which side is this, going by its centre? seen = {colour: rgb} of sides already scanned. A tie goes to the side asked for. */
+  function side(rgb, seen, want) {
+    const p = point(rgb), open = [0, 1, 2, 3, 4, 5].filter(c => !seen[c]).map(c => [far(p, refs[c]), c]).sort((a, b) => a[0] - b[0]), done = Object.keys(seen).map(c => [far(p, point(seen[c])), +c]).sort((a, b) => a[0] - b[0]);
+    if (done.length && (!open.length || done[0][0] < 14 && done[0][0] < open[0][0])) return { c: done[0][1], done: true };
+    const asked = open.find(o => o[1] === want); return { c: asked && asked[0] - open[0][0] < 8 ? want : open[0][1], done: false };
+  }
+  /** Finds the real cube that best explains six pictures. faces[f] = nine rgb readings of side f, held any way up;
+   *  order = the order the sides were shown in; CF, EF = the corner and edge stickers. Everything is weighed together:
+   *  the colour tint of each picture, all 4096 ways the sides could be turned, and every legal set of pieces. */
+  function deduce(faces, order, CF, EF) {
+    const face = i => Math.floor(i / 9), L = faces.map(f => f.map(c => c.map(v => lin[Math.max(0, Math.min(255, v | 0))] + .002)));
+    const usual = turnCost(order);
+    const attempt = (raw, extra, start, prior = usual) => {
+      let lab = start, best = null;
+      for (let round = 0; round < 7; round++) {
+        const C = costs(raw, lab, round), r = arrange(C, prior, CF, EF, face); r.cost += extra; r.C = C;
+        const next = r.raw, same = next.every((f, i) => f.every((c, k) => c === lab[i][k])); if (!best || r.cost < best.cost || round < 3) best = r; if (same && round) break; lab = next;
+      }
+      return best;
+    };
+    const flipX = F => F.map(f => f.map((_, k) => f[k - k % 3 + 2 - k % 3])), trade = (F, a, b) => { const o = F.slice(); [o[a], o[b]] = [o[b], o[a]]; return o; };
+    const run = (F, extra, prior) => [false, true].map(even => attempt(F, extra, first(F, even), prior)).sort((a, b) => a.cost - b.cost)[0];
+    let r = run(L, 0), scheme = null;
+    // A poor match: a camera that flips the picture, two sides filed under each other's colour, or a cube with its colours in other places
+    if (r.cost > 28) {
+      const base = costs(L, first(L, true), 3), same = [0, 1, 2, 3, 4, 5], ideas = [[flipX, same, 6], [F => trade(F, 1, 4), same, 6], [F => trade(F, 0, 3), same, 9], [F => trade(flipX(F), 1, 4), same, 12]];
+      if (r.cost > 42) for (let opp = 1; opp < 6; opp++) { const [f, a, b, c] = [2, 1, 5, 4, 3].filter(c => c !== opp); for (const [x, y, z] of [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) { const col = [0, x, f, opp, z, y]; if (col.some((v, i) => v !== i)) ideas.push([F => col.map(v => F[v]), col, 14]); } }
+      let low = r.cost, pick = null;
+      for (const idea of ideas) { const [change, col, extra] = idea, turns = turnCost(order.map(v => col.indexOf(v))), C = change(base).map(f => f.map(d => col.map(k => d[k]))); const q = arrange(C, turns, CF, EF, face, low - extra, 40); if (q) { low = q.cost + extra; pick = [idea, turns]; } }
+      if (pick) { const [[change, col, extra], turns] = pick, q = run(change(L), extra, turns); if (q.cost < r.cost) { r = q; if (col !== same) scheme = col; } }
+    }
+    const doubt = []; if (r.cost > 45) r.s.forEach((c, i) => { if (i % 9 === 4) return; const d = r.C[face(i)][SPIN[r.spins[face(i)]][i % 9]]; if (d[c] - Math.min(...d) > 1.5) doubt.push(i); });
+    return { s: r.s, doubt, cost: r.cost, spins: r.spins, scheme };
+  }
+  const toPoint = ([R, G, B]) => { const top = Math.max(R, G, B, .004), k = Math.pow(.6 / top, .8), f = t => Math.cbrt(Math.max(0, t * k)), X = f((.4124*R + .3576*G + .1805*B) / .9505), Y = f(.2126*R + .7152*G + .0722*B), Z = f((.0193*R + .1192*G + .9505*B) / 1.089); return [(116 * Y - 16) * .45, 500 * (X - Y), 200 * (Y - Z) * .85]; };
+  // First guess of every box: nine of each colour. even = first bring all six pictures to the same average tint
+  function first(F, even) {
+    const mean = F.map(f => [0, 1, 2].map(n => f.reduce((t, c) => t + c[n], 0) / 9)), all = [0, 1, 2].map(n => mean.reduce((t, m) => t + m[n], 0) / 6), P = F.map((f, i) => f.map(c => toPoint(even ? c.map((v, n) => v * Math.sqrt(all[n] / mean[i][n])) : c)));
+    let mid = P.map(f => f[4]), got = null;
+    for (let round = 0; round < 5; round++) {
+      const cells = []; P.forEach((f, i) => f.forEach((p, k) => { if (k !== 4) cells.push([i, k, p]); }));
+      const m = match(cells.map(([, , p]) => { const d = mid.map(c => Math.pow(far(p, c), 1.4)); return Array.from({ length: 48 }, (_, k) => d[k >> 3]); }));
+      got = P.map((_, i) => Array(9).fill(i)); cells.forEach(([i, k], n) => { got[i][k] = m[n] >> 3; });
+      mid = mid.map((_, c) => { const own = [P[c][4], ...cells.filter((_, n) => m[n] >> 3 === c).map(x => x[2])]; return [0, 1, 2].map(n => own.map(p => p[n]).sort((a, b) => a - b)[own.length >> 1] * .8 + P[c][4][n] * .2); });
+    }
+    return got;
+  }
+  // How badly each box matches each colour, after taking the tint out of every picture
+  function costs(F, lab, round) {
+    const gain = F.map(() => [1, 1, 1]); let base;
+    for (let n = 0; n < 6; n++) {
+      base = [0, 1, 2, 3, 4, 5].map(c => { const own = []; F.forEach((f, i) => f.forEach((v, k) => { if (lab[i][k] === c) { const g = v.map((x, m) => x * gain[i][m]), t = Math.max(...g); own.push(g.map(x => x / t)); } })); return [0, 1, 2].map(m => own.map(v => v[m]).sort((a, b) => a - b)[own.length >> 1]); });
+      F.forEach((f, i) => { const tint = [0, 1, 2].map(m => { let a = .5, b = .5; f.forEach((v, k) => { const t = Math.max(...v), want = base[lab[i][k]]; a += want[m] * v[m] / t; b += (v[m] / t) ** 2; }); return a / b; }), avg = Math.cbrt(tint[0] * tint[1] * tint[2]); gain[i] = tint.map(x => x / avg); });
+    }
+    const P = F.map((f, i) => f.map(v => toPoint(v.map((x, m) => x * gain[i][m])))), mid = [0, 1, 2, 3, 4, 5].map(c => { const own = []; P.forEach((f, i) => f.forEach((p, k) => { if (lab[i][k] === c) own.push(p); })); return [0, 1, 2].map(m => own.map(p => p[m]).sort((a, b) => a - b)[own.length >> 1]); });
+    const soft = round < 2 ? 11 : 9; return P.map(f => f.map(p => mid.map(m => { const d = Math.min(45, far(p, m)) / soft; return d * d / 2; })));
+  }
+  // People roll a cube to the next side; they seldom also twist it. Cost of every combination of turned sides
+  function turnCost(order) {
+    const AX = [[[1,0,0],[0,0,1]], [[0,0,-1],[0,-1,0]], [[1,0,0],[0,-1,0]], [[1,0,0],[0,0,-1]], [[0,0,1],[0,-1,0]], [[-1,0,0],[0,-1,0]]], neg = v => v.map(x => -x), dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const held = (f, r) => { const [R, D] = AX[f]; return [[R, D], [D, neg(R)], [neg(R), neg(D)], [neg(D), R]][r]; }, out = new Float32Array(4096), pairs = []; for (let n = 1; n < order.length; n++) pairs.push([order[n - 1], order[n]]);
+    const step = pairs.map(([a, b]) => Array.from({ length: 16 }, (_, k) => { const p = held(a, k >> 2), q = held(b, k & 3); return dot(p[0], q[0]) === 1 || dot(p[1], q[1]) === 1 ? 0 : 1.6; }));
+    for (let n = 0; n < 4096; n++) { let t = 0; pairs.forEach(([a, b], i) => { t += step[i][(n >> 2 * a & 3) * 4 + (n >> 2 * b & 3)]; }); order.forEach((f, i) => { if (n >> 2 * f & 3) t += i ? .1 : .8; }); out[n] = t; } return out;
+  }
+  // The cheapest legal cube over all combinations of turned sides
+  function arrange(C, prior, CF, EF, face, limit = 1e9, tries = 250) {
+    const table = (F, t) => F.map(f => { const rows = []; for (let n = 0; n < 4 ** t; n++) { const row = new Float32Array(F.length * t); let low = 1e9; F.forEach((g, q) => { for (let o = 0; o < t; o++) { let sum = 0; for (let m = 0; m < t; m++) { const i = f[m], r = n >> 2 * m & 3; sum += C[face(i)][SPIN[r][i % 9]][face(g[(m - o + t) % t])]; } row[q * t + o] = sum; if (sum < low) low = sum; } }); row.low = low; rows.push(row); } return rows; });
+    const T3 = table(CF, 3), T2 = table(EF, 2), pickRow = (T, F, n) => F.map((f, i) => T[i][f.reduce((a, s, m) => a | (n >> 2 * face(s) & 3) << 2 * m, 0)]), middle = C.reduce((t, f, i) => t + f[4][i], 0);
+    const bound = new Float32Array(4096), idx = Array.from({ length: 4096 }, (_, n) => n); for (let n = 0; n < 4096; n++) { let t = prior[n] + middle; for (const r of pickRow(T3, CF, n)) t += r.low; for (const r of pickRow(T2, EF, n)) t += r.low; bound[n] = t; }
+    idx.sort((a, b) => bound[a] - bound[b]); let best = null;
+    // Every piece is used once, so the cheapest place of each piece is a limit too
+    const least = (rows, t) => { let a = 0, b = 0; for (const r of rows) a += r.low; for (let q = 0; q < rows.length; q++) { let m = 1e9; for (const r of rows) for (let o = 0; o < t; o++) if (r[q * t + o] < m) m = r[q * t + o]; b += m; } return Math.max(a, b); };
+    for (let k = 0; k < tries; k++) {
+      const n = idx[k], top = best ? best.cost : limit; if (bound[n] >= top) break;
+      const R3 = pickRow(T3, CF, n), R2 = pickRow(T2, EF, n), fixed = prior[n] + middle, rest = least(R2, 2); if (fixed + least(R3, 3) + rest >= top) continue;
+      const c = lay(R3, 3); if (fixed + Math.min(c.end[0], c.end[1]) + rest >= top) continue;
+      const e = lay(R2, 2, top - fixed - Math.min(c.end[0], c.end[1])); for (const p of [0, 1]) { const cost = fixed + c.end[p] + e.end[p]; if (cost < (best ? best.cost : limit)) best = { cost, n, c: c.trace(p), e: e.trace(p) }; }
+    }
+    if (!best) return null;
+    const s = Array.from({ length: 54 }, (_, i) => face(i)), put = (F, t, list) => list.forEach(([q, o], i) => { for (let m = 0; m < t; m++) s[F[i][m]] = face(F[q][(m - o + t) % t]); }); put(CF, 3, best.c); put(EF, 2, best.e);
+    const spins = [0, 1, 2, 3, 4, 5].map(f => best.n >> 2 * f & 3), raw = spins.map((r, f) => { const o = Array(9); SPIN[r].forEach((from, k) => { o[from] = s[f * 9 + k]; }); return o; }); return { s, raw, spins, cost: best.cost };
+  }
+  // Places all pieces at the least cost; twist must cancel out, and the result is given for even and odd swaps
+  const BITS = Uint8Array.from({ length: 4096 }, (_, i) => { let n = 0; while (i) { i &= i - 1; n++; } return n; });
+  function lay(rows, t, limit = 1e8) {
+    const left = [0]; for (let i = rows.length - 1; i >= 0; i--) left.unshift(left[0] + rows[i].low);
+    const N = rows.length, w = t * 2, full = (1 << N) - 1, D = new Float32Array((1 << N) * w).fill(1e9), from = new Int16Array((1 << N) * w); D[0] = 0;
+    for (let mask = 0; mask < full; mask++) { const row = rows[BITS[mask]]; for (let st = 0; st < w; st++) { const d = D[mask * w + st]; if (d + left[BITS[mask]] >= limit) continue; for (let q = 0; q < N; q++) if (!(mask >> q & 1)) { const odd = (st & 1) ^ (BITS[mask >> q + 1] & 1), m2 = (mask | 1 << q) * w; for (let o = 0; o < t; o++) { const at = m2 + ((st >> 1) + o) % t * 2 + odd, c = d + row[q * t + o]; if (c < D[at]) { D[at] = c; from[at] = (q * t + o) * w + st; } } } } }
+    return { end: [D[full * w], D[full * w + 1]], trace: p => { const out = Array(N); let mask = full, st = p; for (let i = N - 1; i >= 0; i--) { const v = from[mask * w + st], x = Math.floor(v / w); out[i] = [Math.floor(x / t), x % t]; mask ^= 1 << out[i][0]; st = v % w; } return out; } };
+  }
+  return { find, guess, side, again, deduce, point, far, SPIN };
 })();
 </script>
 <script id="mascot">
@@ -681,6 +818,10 @@ function paint(c) {
   if (isCentre(i)) return beep([140]), say('Centres never move, so their colours are fixed. Pick another box.', true);
   if (typed.free) {
     const t = free(typed, typed.doubt); t[i] = c; t.doubt.delete(i); undo.push(typed); typed = t; beep([523]);
+    if (!t.includes(-1) && !Engine.real(t)) {
+      const o = Engine.fits(t).map(x => ({ s: x.s, doubt: [] }));
+      if (o.length) { typed = free(o[0].s); return refresh([i]); }
+    }
     if (t.doubt.size) { cursor = [...t.doubt][0]; lookAt(faceOf(cursor)); } return refresh([i]);
   }
   if (known[i] === c && typed[i] < 0) { beep([440]); cursor = next(i); return drawEdit([], 'Already worked out: that box is ' + CNAME[c].toLowerCase() + '.'); }
@@ -739,7 +880,7 @@ function drawEdit(pop = [], message) {
   const ok = all === 48 && (!typed.free || Engine.real(known)), ask = typed.free ? typed.doubt.size : 0, boxes = ask === 1 ? 'the box with a ?' : `the ${ask} boxes with a ?`;
   if (typed.free) $('count').textContent = `${all} of 48 boxes filled in` + (ask ? `, ${ask} to check` : '');
   if (all === 48) say(!ok ? `These colours can't make a real cube yet. ${ask ? 'Compare ' + boxes + ' with your cube and pick the right colour.' : 'Compare each side with your cube and fix the wrong boxes, or scan again.'}` : ask ? `Almost ready! I was not sure about ${boxes}. Check with your cube, fix any mistake, then press Solve.` : message || 'Every box is known. Compare it with your cube, then press Solve!', !ok);
-  $('solve').disabled = !ok; $('undo').disabled = !undo.length; follow(all === 48 && !ask ? $('solve') : cells[cursor]);
+  $('sshots').hidden = !typed.free || scan.pics.filter(Boolean).length < 6; $('solve').disabled = !ok; $('undo').disabled = !undo.length; follow(all === 48 && !ask ? $('solve') : cells[cursor]);
   dirty = true;
 }
 
@@ -789,7 +930,7 @@ function drawPlay() {
     : how(Math.floor(m / 3), m % 3);
   sol.forEach((_, i) => $('mv' + i).className = i < step ? 'past' : i === step ? 'now' : '');
   $('prev').disabled = !step; $('next').disabled = $('auto').disabled = done;
-  $('auto').textContent = playing ? 'Pause' : 'Auto play';
+  $('fresh').className = done ? 'go' : ''; $('auto').textContent = playing ? 'Pause' : 'Auto play';
   if (!done) lookAt(Math.floor(m / 3) === 4 ? 4 : 2); else lookAt(2);
   dirty = true;
 }
@@ -934,7 +1075,14 @@ function frame(now) {
 let drag = null;
 const under = e => { const b = cv.getBoundingClientRect(), x = Math.floor((e.clientX - b.left) / b.width * S), y = Math.floor((e.clientY - b.top) / b.height * S); return x >= 0 && y >= 0 && x < S && y < S ? pick[y * S + x] : -1; };
 // One finger or the mouse turns a side when it starts on the cube; two fingers, or a drag beside the cube, turn the whole cube.
-const stage = $('stage'); new ResizeObserver(() => { const wide = matchMedia('(orientation:landscape) and (min-width:560px)'); stage.style.setProperty('--side', Math.floor(Math.min(stage.clientWidth * .86, stage.clientHeight * .96)) + 'px'); { const w = stage.clientWidth, h = stage.clientHeight, L = Math.floor(Math.min(h - (wide.matches && innerHeight < 480 ? 62 : 34), w * .68)); stage.style.setProperty('--lens', L + 'px'); stage.style.setProperty('--mini', Math.floor(Math.min(w - L - 30, h * .6, 230)) + 'px'); } }).observe(stage);
+const stage = $('stage');
+function fit() {
+  const w = stage.clientWidth, h = stage.clientHeight, set = (k, v) => stage.style.setProperty(k, Math.floor(v) + 'px'); if (!w || !h) return;
+  set('--side', document.body.classList.contains('mini') ? Math.min(w * 1.14, h * 1.04) : Math.min(w * .86, h * .96)); if (mode !== 'scan') return;
+  if (wide.matches) { const low = innerHeight < 480, side = low ? 196 : h < 420 ? 130 : 170, eye = Math.min(h - 50, w - side - 32), slot = low ? 24 : 32; set('--eye', eye); set('--lens', eye + side + 16); set('--bez', low ? 90 : 96); set('--slot', slot); set('--mini', low ? Math.min(100, eye - slot - 14) : Math.min(side - 14, eye - slot * 2 - 112)); }
+  else { const bez = h < 400 ? 70 : h < 800 ? 92 : 120, eye = Math.min(w - 24, h - bez - 50); set('--eye', eye); set('--lens', Math.max(eye + 16, Math.min(w - 8, 320))); set('--bez', bez); set('--slot', bez < 80 ? 22 : bez < 100 ? 30 : 42); set('--mini', bez - 10); }
+}
+new ResizeObserver(fit).observe(stage);
 const fingers = new Map(), coarse = matchMedia('(pointer:coarse)');
 const mid = () => { const p = [...fingers.values()]; return { x: p.reduce((a, q) => a + q.x, 0) / p.length, y: p.reduce((a, q) => a + q.y, 0) / p.length }; };
 const setCursor = e => { const c = drag && drag.whole ? 'spinning' : live ? 'turning' : gone ? '' : under(e) < 0 ? 'spin' : canTurn() ? 'turn' : mode === 'solver' && !sol ? 'point' : 'spin'; if (stage.dataset.cur !== c) { stage.dataset.cur = c; stage.style.cursor = CURSOR[c] || ''; } };
@@ -955,6 +1103,7 @@ function letGo() {                           // snap to the nearest quarter turn
   dirty = true;
 }
 stage.onpointerdown = e => {
+  if (mode === 'scan') return;
   if (e.target.closest('button') || e.button > 0) return;
   fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { stage.setPointerCapture(e.pointerId); } catch {}
   if (fingers.size > 1) { if (live) { drag.t = 0; startFrom = live.ang; const { n, at } = live; live = null; startTurn(n, at, 0, 160, () => {}); } return beginWhole(); }
@@ -1237,7 +1386,7 @@ function startGame(n) {                      // n = -1 is free play
   const run = {}, len = n < 0 ? 25 : LEVELS[n][1], mix = []; let last = -1;
   while (mix.length < len) { const f = Math.floor(Math.random() * 6); if (f % 3 !== last % 3 || last < 0) { mix.push([f, [1, 2, -1][Math.floor(Math.random() * 3)]]); last = f; } }
   game = { n, run, lock: true, pz: Engine.SOLVED, hist: [], moves: 0, t0: 0, time: 0, hints: 0, path: null, won: false };
-  view = game.pz; $('result').hidden = true; $('padbox').hidden = false; lookAt(2);
+  view = game.pz; $('result').hidden = true; $('padbox').hidden = false; setMini(); lookAt(2);
   $('gname').textContent = n < 0 ? 'Free play' : `Level ${n + 1}: ${LEVELS[n][0]}`;
   $('gsay').textContent = 'Mixing the cube...'; hud();
   const step = () => {
@@ -1270,7 +1419,7 @@ function gameTurn(n, at, turns, back) {
 }
 function win() {
   const { n, time, hints, moves } = game, inTime = n >= 0 && time <= LEVELS[n][2], got = 1 + !hints + inTime;
-  cheer();
+  setMini(); cheer();
   $('padbox').hidden = true; $('result').hidden = false; $('gsay').textContent = '';
   let record = false; pose('me3', got === 3 ? 'cool' : hints ? 'thumbs' : 'happy');
   if (n >= 0) prog.stars[n] = Math.max(prog.stars[n], got);
@@ -1298,6 +1447,10 @@ function hint() {
   ask(now, moves => { let s = now; g.path = new Map(); moves.forEach(m => { g.path.set(s.join(''), m); s = Engine.turn(s, m); }); tell(); });
   hud();
 }
+// The window can shrink to one bar; it opens by itself when a level is won
+let small = false;
+function setMini() { document.body.classList.toggle('mini', small && mode === 'game' && !game.won); $('gmin').setAttribute('aria-label', small ? 'Open the window' : 'Make the window small'); $('gmin').setAttribute('aria-expanded', !small); fit(); }
+$('game').addEventListener('click', e => { if (e.target.closest('#gmin') || document.body.classList.contains('mini')) { small = !small; beep([small ? 392 : 523], .04); setMini(); } });
 $('hint').onclick = hint;
 $('gundo').onclick = () => { if (game.lock || !game.hist.length) return; const [n, at, t] = game.hist.pop(); gameTurn(n, at, -t, true); };
 $('restart').onclick = $('ragain').onclick = () => startGame(game.n);
@@ -1338,9 +1491,10 @@ function drawLesson(text) {
   $('lname').textContent = `${ls.l + 1}. ${L.name}`; $('lstep').textContent = `Step ${ls.s + 1} of ${L.steps.length}`;
   if (text) $('lsay').textContent = text;
   $('lchips').innerHTML = ls.seq.map(([r, k], i) => `<span class="${i < ls.at ? 'past' : i === ls.at ? 'now' : ''}">${LETTERS[r]}${['', '2', "'"][k]}</span>`).join('');
-  $('lhow').textContent = !ls.seq.length ? (coarse.matches ? 'Swipe the cube to look at it from all sides.' : 'Drag the cube to look at it from all sides.') : done ? 'Well done!' : 'Your turn: ' + how(...ls.seq[ls.at]);
-  $('lpad').hidden = $('watch').hidden = $('again').hidden = !ls.seq.length;
-  $('watch').textContent = ls.auto ? 'Stop' : 'Show me'; $('watch').disabled = done;
+  $('lhow').textContent = !ls.seq.length ? (coarse.matches ? 'Swipe the cube to look at it from all sides.' : 'Drag the cube to look at it from all sides.') : done ? 'Well done!' : `Move ${ls.at + 1} of ${ls.seq.length}: ${LETTERS[ls.seq[ls.at][0]]}${['', '2', "'"][ls.seq[ls.at][1]]}. ` + how(...ls.seq[ls.at]);
+  glow = done || ls.l === 8 && party ? -1 : Math.floor(ls.moves[ls.at] / 3);
+  $('lmove').hidden = $('lback').hidden = $('lpad').hidden = $('watch').hidden = $('again').hidden = !ls.seq.length;
+  $('watch').textContent = ls.auto ? 'Stop' : 'Play all moves'; $('watch').disabled = $('lmove').disabled = done; $('lback').disabled = !ls.at; $('lmove').className = done ? '' : 'go';
   $('lprev').disabled = !ls.s && !ls.l;
   $('lnext').textContent = !last ? 'Next step' : ls.l === 8 ? 'Finish' : 'Next lesson'; $('lnext').className = done ? 'go' : '';
   const want = !done && ls.seq[ls.at];
@@ -1348,16 +1502,16 @@ function drawLesson(text) {
   dirty = true;
 }
 const l9 = () => ls.l === 8 && ls.s === 1;
-function lessonStep() {
+function lessonStep(ms = 260) {
   pose('me2', 'point');
   const me = ls, [, k] = ls.seq[ls.at], m = ls.moves[ls.at], t = [1, 2, -1][k];
   beep([392 + 30 * (ls.at % 6)], .05);
-  startTurn(AX[Math.floor(m / 3)][0], 1, t, ls.auto ? 480 : 260, () => {
+  startTurn(AX[Math.floor(m / 3)][0], 1, t, ls.auto ? 700 : ms, () => {
     if (ls !== me) return;
     view = ls.st = Engine.turn(ls.st, m); ls.at++;
     if (ls.at === ls.seq.length) { ls.auto = false; pose('me2', l9() ? 'happy' : 'thumbs'); if (ls.l === 8) cheer(); beep([523, 659, 784], .08); }
     drawLesson();
-    if (ls.auto) setTimeout(() => { if (ls === me && ls.auto && !anim) lessonStep(); }, 320);
+    if (ls.auto) setTimeout(() => { if (ls === me && ls.auto && !anim) lessonStep(); }, 800);
   });
 }
 function lessonTurn(r, turns) {
@@ -1366,6 +1520,12 @@ function lessonTurn(r, turns) {
   if (r === want && (k === 1 || turns === (k ? -1 : 1))) return lessonStep();
   pose('me2', 'think'); beep([180, 140], .08); $('lhow').textContent = `Not quite. We need ${LETTERS[want]}${['', '2', "'"][k]}. ` + how(want, k);
 }
+$('lmove').onclick = () => { ls.auto = false; if (anim) finish(); if (ls.at < ls.seq.length) lessonStep(650); };
+$('lback').onclick = () => {                 // undo one move of the lesson
+  ls.auto = false; if (anim) finish(); if (!ls.at) return; party = 0; reform();
+  const me = ls, m = ls.moves[ls.at - 1], k = m % 3; beep([262], .05);
+  startTurn(AX[Math.floor(m / 3)][0], 1, -[1, 2, -1][k], 450, () => { if (ls !== me) return; view = ls.st = Engine.turn(ls.st, m - k + 2 - k); ls.at--; drawLesson(); });
+};
 $('watch').onclick = () => { ls.auto = !ls.auto; drawLesson(); if (ls.auto && !anim) lessonStep(); };
 $('again').onclick = () => loadStep(ls.l, ls.s);
 $('lprev').onclick = () => ls.s ? loadStep(ls.l, ls.s - 1) : loadStep(ls.l - 1, LESSONS[ls.l - 1].steps.length - 1);
@@ -1393,13 +1553,13 @@ $('dir').onclick = () => { beep([660], .03); lookAt(faceOf(cursor)); };
 // ---------- Camera scanner ----------
 const SIDES = [2, 1, 5, 4, 0, 3], EYE = 120, READ = 240, eye = $('eye').getContext('2d'), video = $('video');
 const reader = document.createElement('canvas'); reader.width = reader.height = READ; const rd = reader.getContext('2d', { willReadFrequently: true });
-const scan = { on: false, id: 0, faces: [], want: 2, stream: null, mirror: false, facing: 'environment', same: 0, last: '', hist: [], hit: null, rest: 0, next: 0, flash: 0, shown: null, lost: 0, pose: 'scan', line: '' };
+const scan = { on: false, id: 0, faces: [], want: 2, stream: null, mirror: false, facing: 'environment', same: 0, last: '', hist: [], hit: null, box: null, pos: null, stay: 0, old: 0, order: [], pics: [], rest: 0, next: 0, flash: 0, shown: null, lost: 0, pose: 'scan', line: '' };
 const scanSay = (name, text, sec = 1.7) => {  // he talks, then goes back to scanning
   if (!hero.doing) { hero.acts = [[scan.pose, text, 1e9]]; return; }
   hero.acts = [[scan.pose, scan.line, 1e9]]; startAct([name, text, sec]); hero.hop = .4;
 };
 function scanHero() {
-  scan.pose = ['scan', 'scanhood', 'scangym'][Math.floor(Math.random() * 3)]; const w = innerWidth, to = w * (wide.matches ? .3 : .5), act = [scan.pose, scan.line, 1e9];
+  scan.pose = ['scan', 'scanhood', 'scangym'][Math.floor(Math.random() * 3)]; const w = innerWidth, to = wide.matches ? innerHeight < 480 ? 80 : w * .3 : w * .5, act = [scan.pose, scan.line, 1e9];
   if (!hero.plan || hero.x < -60 || hero.x > w + 60) hero.x = -70;
   hero.plan = [{ scan: 'runkicks', scanhood: 'hoodrun', scangym: 'gymrun' }[scan.pose]]; hero.doing = ''; hero.acts = []; hero.rush = 330; speak();
   if (calm || Math.abs(to - hero.x) < 30) { hero.x = to; startAct(act); } else { hero.dir = to > hero.x ? 1 : -1; hero.stop = to; hero.acts = [act]; }
@@ -1413,75 +1573,141 @@ async function startCam() {
     if (!scan.on || my !== scan.id) return s.getTracks().forEach(t => t.stop());
     scan.stream = s; video.srcObject = s; await video.play(); const face = s.getVideoTracks()[0].getSettings().facingMode;
     scan.mirror = face ? face === 'user' : !coarse.matches; scan.lost = performance.now(); scan.same = 0;
-    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); $('sflip').hidden = cams.length < 2; $('sshot').disabled = false; ask4();
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); $('sflip').hidden = cams.length < 2; $('sshot').disabled = false; ask4(); fit();
   } catch (e) {
     if (!scan.on || my !== scan.id) return; status('No camera'); $('sshot').disabled = true;
-    $('ssay').textContent = ({ NotAllowedError: 'The camera is blocked. Allow it from the camera icon in the address bar, then press Try again. Or use photos.', NotFoundError: 'I can\'t find a camera here. Use photos of the 6 sides instead.', NotReadableError: 'Another app is using the camera. Close it and press Try again, or use photos.', Insecure: 'The live camera only works on a secure web link. Use photos of the 6 sides for now.' })[e.name] || 'The camera did not start. Press Try again, or use photos.';
-    $('sretry').hidden = e.name === 'Insecure' || e.name === 'NotFoundError'; scan.line = 'Where is my camera?'; scanSay('think', scan.line);
+    const why = ({ NotAllowedError: 'The camera is blocked. Allow it from the camera icon in the address bar, then press Try again. Or use photos.', NotFoundError: 'I can\'t find a camera here. Use photos of the 6 sides instead.', NotReadableError: 'Another app is using the camera. Close it and press Try again, or use photos.', Insecure: 'The live camera only works on a secure web link. Use photos of the 6 sides for now.' })[e.name] || 'The camera did not start. Press Try again, or use photos.';
+    trouble(why, e.name !== 'Insecure' && e.name !== 'NotFoundError'); scan.line = 'Where is my camera?'; scanSay('think', scan.line);
   }
 }
+const trouble = (text, retry) => { $('ssay').textContent = text; $('sretry').hidden = !retry; $('lmsg').hidden = false; $('lturn').hidden = true; };
 const status = (text, kind = '') => { if ($('lstat').textContent !== text) $('lstat').textContent = text; if ($('lens').dataset.kind !== kind) $('lens').dataset.kind = kind; };
+// Which way to turn the cube. pos = the side facing the camera and the side above it, as far as we can tell.
+// It starts from white on top; if another side turns up than expected, the cube was held differently and pos is corrected.
+const AIM = [[0,1,0],[1,0,0],[0,0,1],[0,-1,0],[-1,0,0],[0,0,-1]], away = f => (f + 3) % 6;
+const beside = (a, b) => { const [x, y, z] = AIM[a], [i, j, k] = AIM[b], v = [y * k - z * j, z * i - x * k, x * j - y * i]; return AIM.findIndex(q => q.every((n, m) => n === v[m])); };
+const MOVE = { left: p => ({ f: beside(p.u, p.f), u: p.u }), top: p => ({ f: p.u, u: away(p.f) }), bottom: p => ({ f: away(p.u), u: p.f }), right: p => ({ f: away(beside(p.u, p.f)), u: p.u }) };
+const turnsTo = (p, f) => { const m = Object.keys(MOVE).find(k => MOVE[k](p).f === f); return m ? [m] : f === p.f ? [] : p.f % 3 ? ['left', 'left'] : ['top', 'top']; };
+const firstHold = f => ({ f, u: f === 0 ? 5 : f === 3 ? 2 : 0 });
+function moved(f) {                          // side f is now in front of the camera
+  const p = scan.order.length && scan.pos; if (!p) { scan.pos = firstHold(f); return; }
+  const told = turnsTo(p, scan.ask), m = told[0];
+  if (f !== scan.ask && f % 3 !== p.f % 3 && told.length === 1) p.u = m === 'left' ? beside(p.f, f) : m === 'right' ? beside(p.f, away(f)) : m === 'top' ? f : away(f);
+  scan.pos = turnsTo(p, f).reduce((q, k) => MOVE[k](q), p);
+}
+const nextSide = () => { const open = SIDES.filter(f => !scan.faces[f]); return scan.pos && scan.order.length ? Object.keys(MOVE).map(k => MOVE[k](scan.pos).f).find(f => open.includes(f)) ?? open[0] : open[0]; };
+const seenAs = m => scan.mirror && (m === 'left' || m === 'right') ? m === 'left' ? 'right' : 'left' : m;
+const turnWords = way => { const m = seenAs(way[0]), twice = way.length > 1 ? ' 2 times' : ''; return m === 'left' || m === 'right' ? `Turn cube ${m}${twice}` : twice ? 'Tip over 2 times' : `Tip ${m} to camera`; };
+function drawTurn() {                        // the yellow line over the camera picture
+  const way = scan.pos && scan.order.length ? turnsTo(scan.pos, scan.want) : [], b = $('lturn'), m = way.length ? seenAs(way[0]) : '', say = way.length ? turnWords(way) : scan.order.length ? 'Show this side again' : `${CNAME[scan.want]} first, ${CNAME[firstHold(scan.want).u].toLowerCase()} on top`;
+  scan.way = way; scan.ask = scan.want; b.hidden = !scan.stream || !$('lmsg').hidden || !scan.faces.includes(null);
+  if (b.lastChild.textContent !== say) b.lastChild.textContent = say; b.firstChild.dataset.to = { top: 'down', bottom: 'up' }[m] || m;
+}
+function playTurn(t, box) {                  // a cube on the camera picture makes the move; t = seconds since it began
+  const way = scan.way, one = 1.5, n = Math.min(way.length - 1, Math.floor(t / one)), part = calm ? .4 : Math.max(0, Math.min(1, (t - n * one - .3) / .8)), e = part * part * (3 - 2 * part), a = e * Math.PI / 2, c = Math.cos(a), d = Math.sin(a), m = seenAs(way[n]), flat = m === 'left' || m === 'right', H = 25;
+  const states = [scan.pos]; way.forEach(k => states.push(MOVE[k](states[states.length - 1]))); const from = states[n].f, to = states[n + 1].f, pic = scan.faces[from], seen = centres(), toward = m === 'left' || m === 'bottom' ? -1 : 1;
+  box('#181425d9', 0, 0, EYE, EYE);
+  const side = (f, lo, hi, full) => { if (hi - lo < .04) return; for (let k = 0; k < 9; k++) { const i = k % 3, j = Math.floor(k / 3), along = flat ? i : j, over = flat ? j : i, src = scan.mirror ? j * 3 + 2 - i : k, col = k === 4 ? COL[f] : full ? COL[Scan.guess(full[src], seen).c] : '#5a5268';
+    const A = Math.round((lo + (hi - lo) * along / 3) * H), B = Math.round((lo + (hi - lo) * (along + 1) / 3) * H), O = Math.round((over * 2 / 3 - 1) * H), P = Math.round(((over + 1) * 2 / 3 - 1) * H); if (B - A < 2) continue;
+    flat ? box(col, 60 + A + .5, 60 + O + 1, B - A - 1, P - O - 2) : box(col, 60 + O + 1, 60 + A + .5, P - O - 2, B - A - 1); } };
+  const back = (lo, hi) => flat ? box('#000', 60 + lo * H - 2, 60 - H - 2, (hi - lo) * H + 4, 2 * H + 4) : box('#000', 60 - H - 2, 60 + lo * H - 2, 2 * H + 4, (hi - lo) * H + 4); back(-c - d, c + d);
+  if (toward < 0) { side(from, -c - d, c - d, n ? null : pic); side(to, c - d, c + d, null); } else { side(to, -c - d, d - c, null); side(from, d - c, c + d, n ? null : pic); }
+  const push = calm ? 0 : Math.floor(t * 6) % 3 * 3; for (let h = 0; h < 2; h++) { const q = (h * 2 - 1) * 9 + push - 3; for (let i = 0; i < 7; i++) { const w = 7 - Math.abs(i - 3) * 2 + 5, x = toward * (q + 4 - Math.abs(i - 3) * 2); flat ? box('#ffcd3c', 60 + x - 3, 101 + i * 2, 6, 2) : box('#ffcd3c', 103 + i * 2, 60 + x - 3, 2, 6); } }
+}
 function ask4() {                            // which side comes next, and how to hold it
-  const f = scan.want, n = scan.faces.filter(Boolean).length; $('sretry').hidden = true;
-  $('sname').textContent = `Side ${Math.min(6, n + 1)} of 6: ${CNAME[f].toLowerCase()} centre`;
-  $('ssay').textContent = `Show me the ${CNAME[f].toLowerCase()} centre. Keep the ${CNAME[ABOVE[f]].toLowerCase()} centre on top.`;
-  scan.line = `Show me ${CNAME[f].toLowerCase()}!`; if (scan.stream) status('Show ' + CNAME[f]); glow = f; lookAt(f); drawSlots();
+  const f = scan.want, n = scan.faces.filter(Boolean).length; $('lmsg').hidden = !!scan.stream || $('lmsg').hidden;
+  $('sname').textContent = Math.min(6, n + 1) + '/6'; $('lhold').textContent = '';
+  scan.line = `Show me ${CNAME[f].toLowerCase()}!`; if (scan.stream) status('Show ' + CNAME[f]); glow = f; lookAt(f); drawSlots(); drawTurn();
 }
 function drawSlots() {
   const seen = centres(), v = Array(54).fill(-1); for (let f = 0; f < 6; f++) { v[f * 9 + 4] = f; if (scan.faces[f]) scan.faces[f].forEach((c, k) => { if (k !== 4) v[f * 9 + k] = Scan.guess(c, seen).c; }); }
   view = v; dirty = true;
   SIDES.forEach((f, n) => { const b = $('slots').children[n]; b.className = f === scan.want ? 'now' : scan.faces[f] ? 'past' : ''; [...b.children].forEach((i, k) => { const c = v[f * 9 + k]; i.style.background = c < 0 ? '#5a5268' : COL[c]; }); b.setAttribute('aria-label', `${CNAME[f]} side, ${scan.faces[f] ? 'scanned. Press to scan it again' : 'not scanned yet'}`); });
 }
+const whichSide = cells => { if (scan.force) return { c: scan.want, done: false }; const c = Scan.again(cells, scan.faces); return c >= 0 ? { c, done: true } : Scan.side(cells[4], centres(), scan.want); };
 const centres = () => { const o = {}; scan.faces.forEach((f, c) => { if (f) o[c] = f[4]; }); return o; };
-const openScan = () => { scan.faces = Array(6).fill(null); scan.want = SIDES[0]; show('scan'); scan.on = true; scan.facing = 'environment'; $('sshot').disabled = true; $('sflip').hidden = true; ask4(); scanHero(); startCam(); scanLoop(scan.run = {}); };
+const sides = () => scan.faces.filter(Boolean).length;
+const openScan = () => { if (!sides() || sides() > 5) { scan.faces = Array(6).fill(null); scan.order = []; scan.pics = []; } scan.want = nextSide(); scan.stay = 0; scan.force = false; $('lmsg').hidden = true; show('scan'); scan.on = true; scan.facing = 'environment'; $('sshot').disabled = true; $('sflip').hidden = true; ask4(); scanHero(); startCam(); scanLoop(scan.run = {}); };
 function closeScan() { if (!scan.on) return; scan.on = false; stopCam(); glow = -1; hero.acts = []; hero.doing = ''; hero.stop = -1; hero.rush = 0; speak(); }
-function take(colours) {
-  const f = scan.want; scan.faces[f] = colours; scan.same = 0; scan.hist = []; scan.hit = null; scan.flash = performance.now(); scan.rest = scan.flash + 900; scan.lost = scan.rest;
+function take(colours, from = reader, box = null) {
+  const f = scan.want; moved(f); scan.stay = performance.now() + 850; scan.old = 0; scan.faces[f] = colours; scan.order = scan.order.filter(x => x !== f).concat(f); { const c = scan.pics[f] = document.createElement('canvas'); c.width = c.height = READ; c.getContext('2d').drawImage(from, 0, 0, READ, READ); c.box = box; } scan.force = false; scan.same = 0; scan.hist = []; scan.hit = null; scan.flash = performance.now(); scan.rest = scan.flash + 900; scan.lost = scan.rest;
   const seen = centres(); scan.shown = colours.map((c, k) => k === 4 ? f : Scan.guess(c, seen).c); beep([988, 1319], .09);
-  const left = SIDES.filter(s => !scan.faces[s]); scan.want = left.length ? left[0] : f; drawSlots();
+  const left = SIDES.filter(s => !scan.faces[s]); scan.want = left.length ? nextSide() : f; drawSlots(); drawTurn();
   if (!left.length) { status('All done', 'ok'); scanSay('happy', 'Got all six!'); const my = scan.run; setTimeout(() => { if (scan.on && scan.run === my) finishScan(); }, 1000); return; }
-  ask4(); status('Got it', 'ok'); scanSay(...[['thumbs', 'Got it! Next side!'], ['wink', 'Easy! Next one!'], ['cool', 'Halfway there!'], ['happy', 'Woohoo! Keep going!'], ['thumbs', 'Last one!']][5 - left.length]);
+  ask4(); status('Got it', 'ok'); scanSay(['thumbs', 'wink', 'cool', 'happy', 'thumbs'][5 - left.length], !scan.stream ? `Got ${CNAME[f].toLowerCase()}! Next side!` : left.length === 1 ? 'Last one! ' + turnWords(scan.way) : turnWords(scan.way) + '!');
 }
-function finishScan() {
-  let r = Scan.settle(scan.faces, Engine.real);
-  for (const [a, b] of [[1, 4], [0, 3]]) if (!r.ok) { const t = scan.faces.slice(); [t[a], t[b]] = [t[b], t[a]]; const q = Scan.settle(t, Engine.real); if (q.ok) r = q; }
-  undo.push(typed); typed = free(r.s, r.doubt); sol = null; cursor = r.doubt.length ? r.doubt[0] : 22; known = typed.slice(); show('solver'); refresh(Array.from({ length: 54 }, (_, i) => i)); beep(r.ok ? [523, 659, 784, 1047] : [330, 262], .08);
-  lookAt(faceOf(cursor)); hero.acts = []; startAct(r.ok && !r.doubt.length ? ['happy', 'Same as yours? Press Solve!', 5] : ['think', r.ok ? 'Check the boxes with a ?' : 'Something looks off...', 5]);
+function finishScan() {                      // every side may have been held any way up; the game decides by itself
+  const faces = scan.faces, r = Scan.deduce(faces, scan.order.filter(f => faces[f]), Engine.CF, Engine.EF), sure = r.cost < 45;
+  scan.faces = []; scan.order = []; undo.push(typed); typed = free(r.s, r.doubt); sol = null; cursor = r.doubt.length ? r.doubt[0] : 22; known = typed.slice(); arrangeColours(r.scheme); show('solver');
+  refresh(Array.from({ length: 54 }, (_, i) => i), `Hold your cube with ${CNAME[0].toLowerCase()} on top and ${CNAME[2].toLowerCase()} in front. Same as this one? Press Solve!`); beep(sure ? [523, 659, 784, 1047] : [330, 262], .08);
+  lookAt(faceOf(cursor)); hero.acts = []; startAct(sure && !r.doubt.length ? ['happy', `${CNAME[0]} on top, ${CNAME[2].toLowerCase()} in front. Same?`, 6] : ['think', sure ? 'Check the boxes with a ?' : 'Hard to read. Scan again?', 6]);
+}
+// Some cubes have their colours in other places; then every picture and name follows that cube
+const USUAL = { col: COL.slice(), name: CNAME.slice(), shade: SHADE.slice(), tone: TONES.slice() };
+function arrangeColours(scheme) {
+  for (let f = 0; f < 6; f++) { const c = scheme ? scheme[f] : f; COL[f] = USUAL.col[c]; CNAME[f] = USUAL.name[c]; SHADE[f] = USUAL.shade[c]; TONES[f] = USUAL.tone[c]; const b = $('col' + f); b.textContent = CNAME[f]; b.style.setProperty('--c', COL[f]); b.style.setProperty('--t', c === 1 || c === 5 ? '#fff' : '#181425'); }
+  $('hold').textContent = `Hold your cube with the ${CNAME[0].toLowerCase()} centre on top and the ${CNAME[2].toLowerCase()} centre facing you. Keep it that way the whole time.`; dirty = true;
 }
 const grabFrame = () => { const w = video.videoWidth, h = video.videoHeight, s = Math.min(w, h); if (!s) return false; rd.drawImage(video, (w - s) / 2, (h - s) / 2, s, s, 0, 0, READ, READ); return true; };
 const NEAR = { x: READ * .14, y: READ * .14, size: READ * .72 };
 function look(now) {                         // read the picture about ten times a second
-  const g = Scan.find({ data: rd.getImageData(0, 0, READ, READ).data, w: READ, h: READ }, NEAR), seen = centres(), ids = g.cells.map(c => Scan.guess(c.rgb, seen)), mid = ids[4], f = scan.want;
-  const good = g.score > .5 && g.flat >= 7, right = mid.c === f || mid.next === f && mid.sure < 14, light = g.cells.reduce((a, c) => a + Math.max(...c.rgb), 0) / 9;
-  scan.hit = good ? ids.map(i => i.c) : null;
-  if (!good) { scan.same = 0; scan.hist = []; status(light < 50 ? 'Too dark' : 'Show ' + CNAME[f]); if (now - scan.lost > 9000) { scan.lost = now; scanSay('think', light < 50 ? 'I need more light!' : 'Fill the gold frame!'); } return; }
-  if (!right) { scan.same = 0; scan.hist = []; if (!scan.faces[mid.c]) status(`That is ${CNAME[mid.c]}`, 'bad'); else status('Show ' + CNAME[f]); return; }
-  scan.lost = now; const key = ids.map(i => i.c).join(''); if (key === scan.last) scan.same++; else { scan.same = 0; scan.hist = []; } scan.last = key; scan.hist.push(g.cells.map(c => c.rgb)); status('Hold still', 'ok');
+  const g = Scan.find({ data: rd.getImageData(0, 0, READ, READ).data, w: READ, h: READ }, NEAR), seen = centres(), ids = g.cells.map(c => Scan.guess(c.rgb, seen)), at = whichSide(g.cells.map(c => c.rgb)), f = at.c;
+  const good = g.ok, light = g.cells.reduce((a, c) => a + Math.max(...c.rgb), 0) / 9;
+  ids[4] = { c: f }; scan.hit = good ? ids.map(i => i.c) : null; const was = scan.box, still = was && Math.abs(was.x - g.x) + Math.abs(was.y - g.y) + Math.abs(was.size - g.size) < g.size * .09; scan.box = good ? g : null;
+  if (!good) { scan.old = 0; scan.same = 0; scan.hist = []; status(light < 50 ? 'Too dark' : 'Show ' + CNAME[scan.want]); if (now - scan.lost > 9000) { scan.lost = now; scanSay('think', light < 50 ? 'I need more light!' : 'Fill the gold frame!'); } return; }
+  if (at.done) { scan.same = 0; scan.hist = []; 
+    if (f === scan.pos?.f) { scan.old = 0; if (now > scan.stay + scan.way.length * 1500 + 1800) scan.stay = now; status('Now turn it'); return; }
+    status(CNAME[f] + ' is done', 'bad'); if (++scan.old > 5) { moved(f); scan.old = 0; if (!scan.force) scan.want = nextSide(); ask4(); scan.stay = now; } return; }
+  scan.old = 0; scan.stay = 0;
+  scan.lost = now; const key = ids.map(i => i.c).join(''); if (key === scan.last && still) scan.same++; else { scan.same = 0; scan.hist = []; } scan.last = key; scan.hist.push(g.cells.map(c => c.rgb)); status('Hold ' + CNAME[f], 'ok');
   if (scan.same) beep([500 + scan.same * 60], .02);
-  if (scan.same >= 5) take(blend(scan.hist));
+  if (scan.same >= 5) { scan.want = f; take(blend(scan.hist), reader, g); }
 }
 const blend = h => h[0].map((_, k) => [0, 1, 2].map(n => h.reduce((t, c) => t + c[k][n], 0) / h.length));
 function scanLoop(my) {
   if (!scan.on || scan.run !== my) return; requestAnimationFrame(() => scanLoop(my)); const now = performance.now(), live = scan.stream && video.readyState > 1 && grabFrame();
-  if (live && now > scan.rest && now > scan.next && !scan.faces[scan.want]) { scan.next = now + 95; look(now); }
+  if (live && now > scan.rest && now > scan.next && !scan.faces[scan.want]) { look(now); scan.next = now + Math.max(95, (performance.now() - now) * 1.8); }
   eye.imageSmoothingEnabled = true; eye.save(); if (scan.mirror) { eye.translate(EYE, 0); eye.scale(-1, 1); }
   if (live) eye.drawImage(reader, 0, 0, EYE, EYE); else { eye.fillStyle = '#181425'; eye.fillRect(0, 0, EYE, EYE); for (let i = 0; i < 260; i++) { eye.fillStyle = ['#2c2740', '#3c3654', '#565070'][i % 3]; eye.fillRect(Math.floor(Math.random() * 60) * 2, Math.floor(Math.random() * 60) * 2, 2, 2); } }
   eye.restore(); const A = 17, B = 103, U = 28.7, box = (c, x, y, w, h) => { eye.fillStyle = c; eye.fillRect(Math.round(x), Math.round(y), w, h); };
   const shade = (k, c, big) => { const col = scan.mirror ? 2 - k % 3 : k % 3, s = big ? 26 : 9, x = A + (col + .5) * U - s / 2, y = A + (Math.floor(k / 3) + .5) * U - s / 2; box('#181425', x - 1, y - 1, s + 2, s + 2); box(COL[c], x, y, s, s); box('#fff9', x, y, s, big ? 3 : 1); box('#0003', x, y + s - (big ? 3 : 1), s, big ? 3 : 1); };
   if (now - scan.flash < 850) { if (now - scan.flash < 110) box('#fff', 0, 0, EYE, EYE); else { box('#181425', A - 2, A - 2, B - A + 4, B - A + 4); scan.shown.forEach((c, k) => shade(k, c, true)); } return; }
+  if (live && scan.way?.length && scan.stay && now >= scan.stay && now < scan.stay + scan.way.length * 1500 + 200) return playTurn((now - scan.stay) / 1000, box);
   const c = scan.same || scan.hit && $('lens').dataset.kind === 'ok' ? '#5aff8c' : $('lens').dataset.kind === 'bad' ? '#ff5a6e' : '#ffcd3c';
   for (const [t, k] of [[5, '#181425'], [3, c]]) for (const x of [0, 1]) for (const y of [0, 1]) { const o = (5 - t) / 2, L = t + 12, X = x ? B + 2 : A - 2, Y = y ? B + 2 : A - 2; box(k, x ? X - L - o : X + o, y ? Y - t - o : Y + o, L, t); box(k, x ? X - t - o : X + o, y ? Y - L - o : Y + o, t, L); }
   for (let n = 1; n < 3; n++) for (let d = 4; d < B - A; d += 6) { box(c, A + n * U - 1, A + d, 1, 3); box(c, A + d, A + n * U - 1, 3, 1); }
-  if (scan.hit) scan.hit.forEach((v, k) => shade(k, v)); else if (live && !calm) { const y = A + (Math.sin(now / 420) + 1) / 2 * (B - A - 2); box('#5aff8c66', A, y - 2, B - A, 6); box('#5aff8c', A, y, B - A, 2); }
+  if (scan.hit && scan.box) {
+    const q = EYE / READ, z = scan.box.size * q, x0 = scan.mirror ? EYE - scan.box.x * q - z : scan.box.x * q, y0 = scan.box.y * q;
+    for (const d of [0, z]) { box('#5aff8c', x0, y0 + d - 1, z, 2); box('#5aff8c', x0 + d - 1, y0, 2, z); }
+    scan.hit.forEach((v, k) => { const col = scan.mirror ? 2 - k % 3 : k % 3, x = x0 + (col + .5) * z / 3 - 4, y = y0 + (Math.floor(k / 3) + .5) * z / 3 - 4; box('#181425', x - 1, y - 1, 11, 11); box(COL[v], x, y, 9, 9); });
+  } else if (live && !calm) { const y = A + (Math.sin(now / 420) + 1) / 2 * (B - A - 2); box('#5aff8c66', A, y - 2, B - A, 6); box('#5aff8c', A, y, B - A, 2); }
   for (let n = 0; n < 6; n++) { box('#181425', 29 + n * 11, 109, 9, 7); box(n < scan.same + (scan.same ? 1 : 0) ? '#5aff8c' : '#565070', 30 + n * 11, 110, 7, 5); }
 }
 $('slots').innerHTML = SIDES.map(() => '<button>' + '<i></i>'.repeat(9) + '</button>').join('');
-SIDES.forEach((f, n) => { $('slots').children[n].onclick = () => { if (!scan.faces.includes(null)) return; scan.faces[f] = null; scan.want = f; scan.same = 0; beep([660], .03); ask4(); scanSay(scan.pose, scan.line); }; });
+SIDES.forEach((f, n) => { $('slots').children[n].onclick = () => { if (!scan.faces.includes(null)) return; scan.faces[f] = null; scan.want = f; scan.force = true; scan.same = 0; beep([660], .03); ask4(); scanSay(scan.pose, scan.line); }; });
 $('scango').onclick = () => { if (!busy) { beep([523, 784], .06); openScan(); } };
-$('sback').onclick = () => { beep([392], .05); show('solver'); };
+$('sback').onclick = $('eback').onclick = () => { if (busy) return; beep([392], .05); show('start'); };
+$('sreset').onclick = () => { scan.faces = Array(6).fill(null); scan.order = []; scan.pics = []; scan.want = SIDES[0]; scan.force = false; scan.same = 0; scan.hist = []; scan.flash = -1e4; scan.rest = performance.now() + 400; scan.run = {}; scanLoop(scan.run); beep([392, 330, 262]); ask4(); scanSay(scan.pose, 'Fresh start!'); };
+
+// ---------- Solver start: scan or enter by hand, and the saved cube ----------
+const filled = () => typed.filter((c, i) => c >= 0 && !isCentre(i)).length;
+function newCube() { arrangeColours(null); scan.order = []; scan.pics = []; sol = null; step = 0; typed = blank(); undo = []; cursor = 0; scan.faces = []; refresh(); }
+function drawStart() {
+  const n = sides(), say = n ? `${n} of 6 sides scanned` : sol ? `Your cube: move ${step + 1} of ${sol.length}` : filled() === 48 ? 'Your last cube is saved' : filled() ? `${filled()} boxes filled in` : '';
+  $('savedsay').textContent = say; $('saved').hidden = !say; view = known; dirty = true;
+}
+$('byhand').onclick = () => { if (busy) return; beep([523, 784], .06); scan.faces = []; if (sol || !typed.includes(-1)) { const old = typed; newCube(); undo = [old]; } show('solver'); lookAt(faceOf(cursor)); };
+$('resume').onclick = () => { beep([523, 784], .06); sides() > 5 ? finishScan() : sides() ? openScan() : show('solver'); };
+$('sshots').onclick = () => {                // one picture of all six sides, to check a scan that went wrong
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 3 * 250 + 10; c.height = 2 * 280 + 10; g.fillStyle = '#181425'; g.fillRect(0, 0, c.width, c.height); g.font = '20px monospace';
+  SIDES.forEach((f, n) => { const x = 10 + n % 3 * 250, y = 10 + (n > 2) * 280, b = scan.pics[f].box; g.drawImage(scan.pics[f], x, y); if (b) { g.strokeStyle = '#5aff8c'; g.strokeRect(x + b.x, y + b.y, b.size, b.size); } g.fillStyle = '#fff'; g.fillText(USUAL.name[f], x, y + 262); });
+  const a = document.createElement('a'); a.download = 'cube-scan.png'; a.href = c.toDataURL('image/png'); a.click();
+};
+$('forget').onclick = () => { if (busy) return; beep([392, 330, 262]); newCube(); drawStart(); };
+$('fresh').onclick = () => { beep([523, 784], .06); newCube(); show('start'); };
 $('sretry').onclick = () => startCam();
 $('sflip').onclick = () => { scan.facing = scan.facing === 'user' ? 'environment' : 'user'; beep([660], .03); startCam(); };
-$('sshot').onclick = () => { if (!scan.stream || performance.now() < scan.rest || !scan.faces.includes(null) || !grabFrame()) return; take(Scan.find({ data: rd.getImageData(0, 0, READ, READ).data, w: READ, h: READ }, NEAR).cells.map(c => c.rgb)); };
+$('sshot').onclick = () => { if (!scan.stream || performance.now() < scan.rest || !scan.faces.includes(null) || !grabFrame()) return; const c = Scan.find({ data: rd.getImageData(0, 0, READ, READ).data, w: READ, h: READ }, NEAR).cells.map(c => c.rgb); scan.want = whichSide(c).c; take(c); };
 $('sphoto').onclick = () => $('sfile').click();
 $('sfile').onchange = async () => {          // photos of the sides, in any order
   const files = [...$('sfile').files], my = scan.run, missed = []; $('sfile').value = '';
@@ -1489,40 +1715,42 @@ $('sfile').onchange = async () => {          // photos of the sides, in any orde
     if (!scan.on || scan.run !== my || !scan.faces.includes(null)) return;
     try {
       const b = await createImageBitmap(file), k = 320 / Math.max(b.width, b.height), c = document.createElement('canvas'), w = c.width = Math.round(b.width * k), h = c.height = Math.round(b.height * k), g = c.getContext('2d'), m = Math.min(w, h); g.drawImage(b, 0, 0, w, h);
-      const hit = Scan.find({ data: g.getImageData(0, 0, w, h).data, w, h }, { x: (w - m) / 2, y: (h - m) / 2, size: m }, true); if (hit.score < .45 || hit.flat < 6) { missed.push(n + 1); continue; }
-      const seen = centres(), mid = Scan.guess(hit.cells[4].rgb, seen), side = !scan.faces[mid.c] ? mid.c : !scan.faces[mid.next] ? mid.next : -1; if (side < 0) { missed.push(n + 1); continue; }
-      if (scan.on && scan.run === my) { scan.want = side; take(hit.cells.map(v => v.rgb)); await new Promise(r => setTimeout(r, files.length > 1 ? 500 : 0)); }
+      const hit = Scan.find({ data: g.getImageData(0, 0, w, h).data, w, h }, { x: (w - m) / 2, y: (h - m) / 2, size: m }, true); if (!hit.ok) { missed.push(n + 1); continue; }
+      const at = whichSide(hit.cells.map(v => v.rgb)), side = at.c; if (at.done) { missed.push(n + 1); continue; }
+      if (scan.on && scan.run === my) { scan.want = side; take(hit.cells.map(v => v.rgb), c); await new Promise(r => setTimeout(r, files.length > 1 ? 500 : 0)); }
     } catch { missed.push(n + 1); }
   }
-  if (missed.length && scan.on && scan.run === my) { $('ssay').textContent = `I could not read photo ${missed.join(', ')}. Take it straight on, with one side filling most of the picture.`; beep([180, 120], .1); scanSay('think', 'Hmm, that one is tricky'); }
+  if (missed.length && scan.on && scan.run === my) { trouble(`I could not read photo ${missed.join(', ')}. Take it straight on, with one side filling most of the picture.`, !scan.stream && window.isSecureContext); if (scan.stream) setTimeout(() => { if (scan.stream) $('lmsg').hidden = true; }, 6000); beep([180, 120], .1); scanSay('think', 'Hmm, that one is tricky'); }
 };
 document.addEventListener('visibilitychange', () => { if (scan.on) document.hidden ? stopCam() : startCam(); });
 
 // ---------- Screens ----------
 const cheer = () => { calm ? react('happy', 'Yayyyy!') : (document.body.classList.add('won'), brace()); beep([523, 523, 523, 659, 784, 659, 784, 1047], .11); party = calm ? 0 : performance.now() + 3400; };
-const PANELS = { scan: 'scan', title: 'menu', map: 'map', game: 'game', learn: 'learn', lesson: 'lesson' };
+const PANELS = { start: 'start', scan: 'scan', title: 'menu', map: 'map', game: 'game', learn: 'learn', lesson: 'lesson' };
 const howTo = () => coarse.matches ? 'One finger turns a side. Two fingers turn the whole cube.' : 'Drag a side to turn it. Drag beside the cube to turn the whole cube.';
-const TITLES = { scan: 'Scan', solver: 'Solver', map: 'Play', game: 'Play', learn: 'Learn', lesson: 'Learn' };
+const TITLES = { start: 'Solver', scan: 'Scan', solver: 'Solver', map: 'Play', game: 'Play', learn: 'Learn', lesson: 'Learn' };
 function show(to) {
-  closeScan(); $('lens').hidden = to !== 'scan';
+  closeScan(); if (to !== 'solver' && to !== 'start') arrangeColours(null); $('lens').hidden = to !== 'scan'; if (to === 'scan') $('lcube').append($('wrap')); else stage.insertBefore($('wrap'), $('tip'));
+  if (sol && step === sol.length && to !== 'solver') newCube();      // a finished cube is done: the next visit starts fresh
   stop(); ls.auto = false; game.run = null; if (anim) { const a = anim; anim = null; a.done(); }
   game.lock = true; party = 0; reform(); drag = null; fingers.clear(); glow = -1; flip = false; mode = to;
   document.body.dataset.mode = to; $('screen').textContent = TITLES[to] || '';
-  for (const id of ['menu', 'map', 'game', 'learn', 'lesson', 'edit', 'play', 'scan']) $(id).hidden = id !== (PANELS[to] || (sol ? 'play' : 'edit'));
+  for (const id of ['menu', 'map', 'game', 'learn', 'lesson', 'edit', 'play', 'scan', 'start']) $(id).hidden = id !== (PANELS[to] || (sol ? 'play' : 'edit'));
   view = Engine.SOLVED;
   if (to === 'solver') { if (sol) drawPlay(); else { view = known; drawEdit(); lookAt(2); } }
   else lookAt(2);
+  if (to === 'start') drawStart(); setMini();
   if (to === 'map') drawMap(); if (to === 'learn') drawLearn();
-  const tab = '#' + ({ title: '', solver: 'solver', map: 'play', learn: 'learn' }[to] ?? location.hash.slice(1));
+  const tab = '#' + ({ title: '', start: 'solver', solver: 'solver', map: 'play', learn: 'learn' }[to] ?? location.hash.slice(1));
   if (tab !== (location.hash || '#')) try { history.pushState(null, '', tab === '#' ? location.pathname : tab); } catch { location.hash = tab; }
   $('wipe').classList.remove('run'); void $('wipe').offsetWidth; $('wipe').classList.add('run');
   $('tip').textContent = to === 'game' ? '' : to === 'lesson' ? howTo() : 'Drag to turn the whole cube';
   scrollTo(0, 0); dirty = true;
 }
-const route = () => { const to = { '#solver': 'solver', '#play': 'map', '#learn': 'learn' }[location.hash] || 'title'; if (to !== mode && TITLES[to] !== TITLES[mode] || to === 'title' && mode !== 'title') show(to); };
+const route = () => { const to = { '#solver': 'start', '#play': 'map', '#learn': 'learn' }[location.hash] || 'title'; if (to !== mode && TITLES[to] !== TITLES[mode] || to === 'title' && mode !== 'title') show(to); };
 addEventListener('popstate', route); addEventListener('hashchange', route);
 const goTo = (id, to) => { $(id).onclick = () => { beep([523, 784], .06); show(to); }; };
-goTo('mSolver', 'solver'); goTo('mPlay', 'map'); goTo('mLearn', 'learn'); goTo('home', 'title');
+goTo('mSolver', 'start'); goTo('mPlay', 'map'); goTo('mLearn', 'learn'); goTo('home', 'title');
 
 // ---------- Music: a small original loop ----------
 let tune = null, beat = 0;
@@ -1551,7 +1779,7 @@ const paintSky = () => {
   for (let r = 1; r < 3; r++) for (let x = -(r % 2) * 6; x < w; x += 12) { box('#c65a2e', x, h - 12 + r * 4, 11, 3); box('#ef8f55', x, h - 12 + r * 4, 11, 1); }
 };
 addEventListener('resize', paintSky); paintSky();
-drawMute(); refresh(); mode = ''; const start = { '#solver': 'solver', '#play': 'map', '#learn': 'learn' }[location.hash] || 'title'; show(start); requestAnimationFrame(frame);
+drawMute(); refresh(); mode = ''; const start = { '#solver': 'start', '#play': 'map', '#learn': 'learn' }[location.hash] || 'title'; show(start); requestAnimationFrame(frame);
 }
 </script>
 </body>
