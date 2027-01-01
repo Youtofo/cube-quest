@@ -25,7 +25,7 @@ button:active{transform:translateY(3px)}
 button:focus-visible,canvas:focus-visible{outline:4px solid #fff;outline-offset:4px}
 button:disabled{cursor:not-allowed;color:#6d6676;background:#d8d2c8}
 .go{background:var(--gold);font-size:15px;min-height:56px;padding-inline:20px}
-#stage{position:relative;flex:1;min-height:clamp(230px,40vh,520px);contain:size;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+html:has(body[data-mode=game]){touch-action:none}#stage{position:relative;flex:1;min-height:clamp(230px,40vh,520px);contain:size;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #cube{width:100%;aspect-ratio:1;touch-action:none;display:block;margin:auto}
 #tip{position:absolute;left:0;right:0;bottom:0;margin:0;font-size:20px;line-height:1;pointer-events:none}
 #ring{position:absolute;inset:-7%;width:114%;height:114%;pointer-events:none;opacity:0;transition:opacity .25s steps(3)}#ring.on{opacity:1}
@@ -1074,7 +1074,7 @@ function frame(now) {
 }
 let drag = null;
 const under = e => { const b = cv.getBoundingClientRect(), x = Math.floor((e.clientX - b.left) / b.width * S), y = Math.floor((e.clientY - b.top) / b.height * S); return x >= 0 && y >= 0 && x < S && y < S ? pick[y * S + x] : -1; };
-// One finger or the mouse turns a side when it starts on the cube; two fingers, or a drag beside the cube, turn the whole cube.
+// A drag that starts on the cube turns a side; a drag that starts anywhere outside it turns the whole cube. Same for finger and mouse.
 const stage = $('stage');
 function fit() {
   const w = stage.clientWidth, h = stage.clientHeight, set = (k, v) => stage.style.setProperty(k, Math.floor(v) + 'px'); if (!w || !h) return;
@@ -1083,10 +1083,9 @@ function fit() {
   else { const bez = h < 400 ? 70 : h < 800 ? 92 : 120, eye = Math.min(w - 24, h - bez - 50); set('--eye', eye); set('--lens', Math.max(eye + 16, Math.min(w - 8, 320))); set('--bez', bez); set('--slot', bez < 80 ? 22 : bez < 100 ? 30 : 42); set('--mini', bez - 10); }
 }
 new ResizeObserver(fit).observe(stage);
-const fingers = new Map(), coarse = matchMedia('(pointer:coarse)');
-const mid = () => { const p = [...fingers.values()]; return { x: p.reduce((a, q) => a + q.x, 0) / p.length, y: p.reduce((a, q) => a + q.y, 0) / p.length }; };
+let finger = null; const coarse = matchMedia('(pointer:coarse)');
 const setCursor = e => { const c = drag && drag.whole ? 'spinning' : live ? 'turning' : gone ? '' : under(e) < 0 ? 'spin' : canTurn() ? 'turn' : mode === 'solver' && !sol ? 'point' : 'spin'; if (stage.dataset.cur !== c) { stage.dataset.cur = c; stage.style.cursor = CURSOR[c] || ''; } };
-const beginWhole = () => { drag = { ...mid(), yaw: ty = yaw, pit: tp = pit, whole: false, two: fingers.size > 1 }; };
+const drop = () => { if (live) { const { n, at, ang } = live; live = null; startFrom = ang; if (ang) startTurn(n, at, 0, 160, () => {}); } drag = null; finger = null; };
 function grab(id, dx, dy) {                  // pick the layer and direction from the first bit of movement
   if (anim) finish(); if (!canTurn()) return;
   const [n, r, d] = AX[faceOf(id)], cam = camera(); let best, top = -1e9;
@@ -1104,33 +1103,35 @@ function letGo() {                           // snap to the nearest quarter turn
 }
 stage.onpointerdown = e => {
   if (mode === 'scan') return;
-  if (e.target.closest('button') || e.button > 0) return;
-  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { stage.setPointerCapture(e.pointerId); } catch {}
-  if (fingers.size > 1) { if (live) { drag.t = 0; startFrom = live.ang; const { n, at } = live; live = null; startTurn(n, at, 0, 160, () => {}); } return beginWhole(); }
-  beginWhole(); drag.id = under(e); drag.t = performance.now(); drag.side = canTurn() && drag.id >= 0;
-  drag.idle = canTurn() && !drag.side && e.pointerType === 'touch';     // one finger beside the cube does nothing while you solve
+  if (e.target.closest('button') || e.button > 0 || !e.isPrimary) return;       // extra fingers are ignored
+  if (finger !== null) drop();
+  finger = e.pointerId; try { stage.setPointerCapture(finger); } catch {}
+  drag = { x: e.clientX, y: e.clientY, yaw, pit, whole: false, id: under(e), t: performance.now() }; drag.side = canTurn() && drag.id >= 0;
   setCursor(e);
 };
+// The sky, hills and road count as outside the cube too
+document.addEventListener('pointerdown', e => { if ((mode === 'game' || mode === 'lesson') && !e.target.closest('#stage,button,a,section,header .row')) { stage.onpointerdown(e); if (e.pointerType === 'mouse') e.preventDefault(); } });
 stage.onpointermove = e => {
-  if (!fingers.has(e.pointerId)) { if (!drag) setCursor(e); return; }
-  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (!drag || drag.idle) return;
-  const p = mid(), dx = p.x - drag.x, dy = p.y - drag.y;
+  if (e.pointerId !== finger) { if (!drag) setCursor(e); return; }
+  if (!drag || drag.idle) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (drag.side) {
     if (!live && !drag.used && Math.hypot(dx, dy) > 9) { drag.used = true; grab(drag.id, dx, dy); }
     if (live) { live.ang = live.way * Math.max(-Math.PI, Math.min(Math.PI, (dx * live.ux + dy * live.uy) * live.k)); dirty = true; }
   } else if (!gone && (drag.whole || Math.hypot(dx, dy) > 6)) {
-    drag.whole = true; yaw = ty = drag.yaw + dx * .01; pit = tp = Math.max(-1.4, Math.min(1.4, drag.pit + dy * .01)); drawRing(e.clientX); dirty = true;
+    if (!drag.whole) Object.assign(drag, { whole: true, x: e.clientX, y: e.clientY, yaw, pit, k: 3 / cv.getBoundingClientRect().width });      // start from here, so nothing jumps
+    yaw = ty = drag.yaw + (e.clientX - drag.x) * drag.k; pit = tp = Math.max(-1.4, Math.min(1.4, drag.pit + (e.clientY - drag.y) * drag.k)); drawRing(e.clientX); dirty = true;
   }
   setCursor(e);
 };
 const lift = e => {
-  if (!fingers.delete(e.pointerId) || !drag) return;
+  if (e.pointerId !== finger) return; finger = null; if (!drag) return;
   if (live) letGo();
-  else if (e.type === 'pointerup' && !drag.whole && !drag.two && !drag.used && mode === 'solver' && !sol && drag.id >= 0) { cursor = drag.id; beep([660], .03); drawEdit(); save(); }
-  if (drag.two && fingers.size) drag = { idle: true }; else if (!fingers.size) drag = null;      // the finger left behind must not turn a side
+  else if (e.type === 'pointerup' && !drag.whole && !drag.used && mode === 'solver' && !sol && drag.id >= 0) { cursor = drag.id; beep([660], .03); drawEdit(); save(); }
+  drag = null;
   $('ring').classList.remove('on'); setCursor(e);
 };
-stage.onpointerup = stage.onpointercancel = lift;
+stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = lift;
 
 // The big circle of arrows shown while the whole cube is being turned
 let ringX = 0, ringWay = 1;
@@ -1386,12 +1387,14 @@ function startGame(n) {                      // n = -1 is free play
   const run = {}, len = n < 0 ? 25 : LEVELS[n][1], mix = []; let last = -1;
   while (mix.length < len) { const f = Math.floor(Math.random() * 6); if (f % 3 !== last % 3 || last < 0) { mix.push([f, [1, 2, -1][Math.floor(Math.random() * 3)]]); last = f; } }
   game = { n, run, lock: true, pz: Engine.SOLVED, hist: [], moves: 0, t0: 0, time: 0, hints: 0, path: null, won: false };
-  view = game.pz; $('result').hidden = true; $('padbox').hidden = false; setMini(); lookAt(2);
+  view = game.pz; $('result').hidden = true; $('padbox').hidden = false; small = false; setMini(); lookAt(2);
   $('gname').textContent = n < 0 ? 'Free play' : `Level ${n + 1}: ${LEVELS[n][0]}`;
-  $('gsay').textContent = 'Mixing the cube...'; hud();
+  $('gsay').textContent = 'Mixing the cube... ' + howTo(); hud(); const shown = performance.now() + 1800;
   const step = () => {
     if (game.run !== run || mode !== 'game') return;
-    if (!mix.length) { game.lock = false; game.start = game.pz; $('gsay').textContent = 'Go! ' + howTo(); beep([523, 784]); return hud(); }
+    if (!mix.length && performance.now() < shown) return setTimeout(step, 50);      // time to read the level
+    if (!mix.length) { small = true; setMini(); game.lock = false;      // the window makes room, play starts
+      game.start = game.pz; $('gsay').textContent = 'Go! ' + howTo(); beep([523, 784]); return hud(); }
     const [f, t] = mix.shift(), v = AX[f][0]; beep([200 + mix.length * 20], .03);
     startTurn(v, 1, t, 110, () => { view = game.pz = layerTurn(game.pz, v, 1, t); step(); });
   };
@@ -1727,13 +1730,13 @@ document.addEventListener('visibilitychange', () => { if (scan.on) document.hidd
 // ---------- Screens ----------
 const cheer = () => { calm ? react('happy', 'Yayyyy!') : (document.body.classList.add('won'), brace()); beep([523, 523, 523, 659, 784, 659, 784, 1047], .11); party = calm ? 0 : performance.now() + 3400; };
 const PANELS = { start: 'start', scan: 'scan', title: 'menu', map: 'map', game: 'game', learn: 'learn', lesson: 'lesson' };
-const howTo = () => coarse.matches ? 'One finger turns a side. Two fingers turn the whole cube.' : 'Drag a side to turn it. Drag beside the cube to turn the whole cube.';
+const howTo = () => 'Drag on the cube to turn a side. Drag outside it to turn the whole cube.';
 const TITLES = { start: 'Solver', scan: 'Scan', solver: 'Solver', map: 'Play', game: 'Play', learn: 'Learn', lesson: 'Learn' };
 function show(to) {
   closeScan(); if (to !== 'solver' && to !== 'start') arrangeColours(null); $('lens').hidden = to !== 'scan'; if (to === 'scan') $('lcube').append($('wrap')); else stage.insertBefore($('wrap'), $('tip'));
   if (sol && step === sol.length && to !== 'solver') newCube();      // a finished cube is done: the next visit starts fresh
   stop(); ls.auto = false; game.run = null; if (anim) { const a = anim; anim = null; a.done(); }
-  game.lock = true; party = 0; reform(); drag = null; fingers.clear(); glow = -1; flip = false; mode = to;
+  game.lock = true; party = 0; reform(); drag = null; finger = null; glow = -1; flip = false; mode = to;
   document.body.dataset.mode = to; $('screen').textContent = TITLES[to] || '';
   for (const id of ['menu', 'map', 'game', 'learn', 'lesson', 'edit', 'play', 'scan', 'start']) $(id).hidden = id !== (PANELS[to] || (sol ? 'play' : 'edit'));
   view = Engine.SOLVED;
